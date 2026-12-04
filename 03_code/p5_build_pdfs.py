@@ -192,12 +192,12 @@ def build_manuscript():
             while i < len(lines) and not lines[i].startswith("## ") and not lines[i].strip().startswith("**Keywords"):
                 if lines[i].strip(): buf.append(lines[i].strip())
                 i += 1
-            story.append(Paragraph(rl(" ".join(buf)), st_abs)); continue
+            story.append(Paragraph(rl(" ".join(buf).replace("**","")), st_abs)); continue
         if s.startswith("**Keywords:**"):
             kw = s.replace("**Keywords:**","").strip(); i += 1
             while i < len(lines) and lines[i].strip() and not lines[i].startswith(("#","**","-","|","---")):
                 kw += " " + lines[i].strip(); i += 1
-            story.append(Paragraph("<b>Keywords:</b> " + rl(kw), st_kw))
+            story.append(Paragraph("Keywords: " + rl(kw.replace("**","")), st_kw))
             story.append(HRFlowable(width="100%", thickness=0.5, color=colors.HexColor("#999999")))
             continue
         m = re.match(r"^###\s+(.*)", ln)
@@ -222,7 +222,7 @@ def build_manuscript():
                 and lines[i].strip() != "---" and not lines[i].strip().startswith("- "):
             buf.append(lines[i].strip()); i += 1
         para = " ".join(buf)
-        story.append(Paragraph(rl(para), st_body))
+        story.append(Paragraph(rl(para.replace("**","")), st_body))
         for fn in re.findall(r"Fig\.?\s*(\d)", para):
             n = int(fn)
             if n in FIGFILE and n not in placed_figs:

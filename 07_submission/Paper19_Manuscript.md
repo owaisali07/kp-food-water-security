@@ -31,9 +31,13 @@ CR = 1.93 (95 % CI 1.77–2.12) and cropland CR = 2.36 (2.24–2.49), both exclu
 the paradox zone alone holds 13.6 million people (36 % of KP) and 7,089 km² of cropland (49 %).
 Peshawar-basin tubewell water is mostly within WHO quality limits (TDS exceedance 1 %, nitrate 0 %),
 indicating that the emerging crisis is one of **quantity, not contamination**. We identify
-managed-aquifer-recharge priority zones (18,570 km²) and abstraction-control zones (15,185 km²). All
-inputs are open, all code is released, and every number is traceable; limitations (open-data model
-fallbacks; GRACE native resolution; indicative downscaling) are stated explicitly.
+managed-aquifer-recharge priority zones (18,570 km²) and abstraction-control zones (15,185 km²).
+Because the risk concentrates in a small, mappable fraction of the province, safeguarding KP's food
+and drinking-water security is a **spatially tractable** problem: the very hot spots that drive
+depletion define where recharge and abstraction control can most efficiently protect future harvests —
+a direct path from mapped hot spots to secured yields. All inputs are open, all code is released, and
+every number is traceable; limitations (open-data model fallbacks; GRACE native resolution; indicative
+downscaling) are stated explicitly.
 
 **Keywords:** groundwater potential; GRACE; groundwater depletion; AHP; glacier mass balance; water
 security; Khyber Pakhtunkhwa; managed aquifer recharge
@@ -289,7 +293,9 @@ high-depletion is the largest bivariate class, 18.3 % of KP); and (4) this deple
 over-concentrated where people and food production are — 13.6 million people and half the province's
 cropland sit in the paradox zone, with concentration ratios of 1.9 (population) and 2.4 (cropland).
 The crisis is one of quantity, not quality, and it is spatially concentrated enough to be managed:
-we delineate specific managed-aquifer-recharge and abstraction-control zones. We recommend
+we delineate specific managed-aquifer-recharge and abstraction-control zones. In short, the path from
+depletion hot spots to secured harvests is spatially explicit: acting where the maps concentrate the
+risk offers the most efficient route to food- and drinking-water security in KP. We recommend
 establishing an open groundwater-level monitoring network in the Peshawar basin to convert the
 indicative depletion field into an observed one and to enable the data-driven and well-validated
 analyses that open data currently preclude.

@@ -153,7 +153,7 @@ def add_figure(doc, n, width_in=6.1):
     p.add_run().add_picture(str(FIG/FIGFILE[n]), width=Inches(width_in))
     cap = doc.add_paragraph(); cap.paragraph_format.space_after = Pt(10)
     cap.paragraph_format.line_spacing = 1.0
-    r = cap.add_run(f"Fig. {n}. "); r.bold = True; r.font.name = SERIF; r.font.size = Pt(9.5)
+    r = cap.add_run(f"Fig. {n}. "); r.bold = False; r.font.name = SERIF; r.font.size = Pt(9.5)
     add_runs(cap, FIGCAP[n], size=9.5)
 
 # ================= MANUSCRIPT =================
@@ -178,13 +178,13 @@ def build_manuscript():
             while i < len(lines) and not lines[i].startswith("## ") and not lines[i].strip().startswith("**Keywords"):
                 if lines[i].strip(): buf.append(lines[i].strip())
                 i += 1
-            para(doc, " ".join(buf), align=WD_ALIGN_PARAGRAPH.JUSTIFY); continue
+            para(doc, " ".join(buf).replace("**", ""), align=WD_ALIGN_PARAGRAPH.JUSTIFY); continue
         if s.startswith("**Keywords:**"):
             kw = s.replace("**Keywords:**","").strip(); i += 1
             while i < len(lines) and lines[i].strip() and not lines[i].startswith(("#","**","-","|","---")):
                 kw += " " + lines[i].strip(); i += 1
-            p = doc.add_paragraph(); r = p.add_run("Keywords  "); r.bold = True
-            r.font.name = SERIF; add_runs(p, kw); continue
+            p = doc.add_paragraph(); r = p.add_run("Keywords  "); r.bold = False
+            r.font.name = SERIF; add_runs(p, kw.replace("**", "")); continue
         m = re.match(r"^###\s+(.*)", ln)
         if m:
             doc.add_heading(re.sub(r"^(\d+)\.(\d+)\s*", r"\1.\2 ", m.group(1).strip()), level=2); i += 1; continue
@@ -193,7 +193,7 @@ def build_manuscript():
             doc.add_heading(re.sub(r"^(\d+)\.\s*", r"\1 ", m.group(1).strip()), level=1); i += 1; continue
         if s.startswith("- "):
             while i < len(lines) and lines[i].strip().startswith("- "):
-                p = doc.add_paragraph(style="List Bullet"); add_runs(p, lines[i].strip()[2:]); i += 1
+                p = doc.add_paragraph(style="List Bullet"); add_runs(p, lines[i].strip()[2:].replace("**", "")); i += 1
             continue
         if s == "":
             i += 1; continue
@@ -202,7 +202,7 @@ def build_manuscript():
                 and lines[i].strip() != "---" and not lines[i].strip().startswith("- "):
             buf.append(lines[i].strip()); i += 1
         txt = " ".join(buf)
-        para(doc, txt, align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+        para(doc, txt.replace("**", ""), align=WD_ALIGN_PARAGRAPH.JUSTIFY)
         for fn in re.findall(r"Fig\.?\s*(\d)", txt):
             n = int(fn)
             if n in FIGFILE and n not in placed_fig:
@@ -222,7 +222,7 @@ def build_manuscript():
     doc.add_heading("Tables", level=1)
     for n in sorted(T):
         blk = T[n]
-        cap = doc.add_paragraph(); r = cap.add_run(f"Table {n}. "); r.bold = True; r.font.name = SERIF
+        cap = doc.add_paragraph(); r = cap.add_run(f"Table {n}. "); r.bold = False; r.font.name = SERIF
         add_runs(cap, blk["cap"])
         if blk["pipe"]:
             add_pipe_table(doc, blk["pipe"])
