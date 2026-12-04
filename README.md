@@ -1,7 +1,7 @@
 # From Hotspots to Safe Harvests: A Spatially Targeted Path to Food-Water Security in Khyber Pakhtunkhwa, Pakistan
 
-Owais Ali, Muhammad Shahid Iqbal — Department of Space Science, Institute of Space
-Technology, Islamabad, Pakistan.
+Owais Ali¹, Laiba Tanvir², Muhammad Shahid Iqbal¹ — ¹Department of Space Science, Institute of
+Space Technology, Islamabad; ²Department of Meteorology, COMSATS University Islamabad, Pakistan.
 
 A fully open, reproducible assessment of groundwater **potential**, GRACE-derived
 **depletion** (with an explicit glacier-mass correction), and **food-/drinking-water

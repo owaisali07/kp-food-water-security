@@ -74,7 +74,7 @@ def rl(text):
 def make_doc(path, title):
     doc = BaseDocTemplate(str(path), pagesize=A4,
                           leftMargin=2*cm, rightMargin=2*cm, topMargin=1.8*cm, bottomMargin=1.8*cm,
-                          title=title, author="Owais Ali; Muhammad Shahid Iqbal")
+                          title=title, author="Owais Ali; Laiba Tanvir; Muhammad Shahid Iqbal")
     frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="main")
     def footer(canvas, d):
         canvas.saveState()

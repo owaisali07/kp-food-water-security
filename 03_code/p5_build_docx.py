@@ -239,19 +239,25 @@ def build_title_page():
     para(doc, "From Hotspots to Safe Harvests: A Spatially Targeted Path to Food-Water "
               "Security in Khyber Pakhtunkhwa, Pakistan",
          size=15, align=WD_ALIGN_PARAGRAPH.CENTER, bold=True, space_after=16)
-    para(doc, "Owais Ali\u00b9, Muhammad Shahid Iqbal\u00b9*", size=12.5, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=10)
+    para(doc, "Owais Ali\u00b9, Laiba Tanvir\u00b2, Muhammad Shahid Iqbal\u00b9*", size=12.5,
+         align=WD_ALIGN_PARAGRAPH.CENTER, space_after=10)
     para(doc, "\u00b9 Department of Space Science, Institute of Space Technology, Islamabad, Pakistan",
+         size=11, align=WD_ALIGN_PARAGRAPH.CENTER, italic=True, space_after=2)
+    para(doc, "\u00b2 Department of Meteorology, COMSATS University Islamabad, Pakistan",
          size=11, align=WD_ALIGN_PARAGRAPH.CENTER, italic=True, space_after=14)
     doc.add_heading("Corresponding author", level=2)
     para(doc, "Muhammad Shahid Iqbal \u2014 Department of Space Science, Institute of Space Technology, "
               "Islamabad, Pakistan. E-mail: shahid.iqbal@grel.ist.edu.pk")
-    doc.add_heading("ORCID", level=2)
-    para(doc, "Owais Ali: 0000-0002-8414-8453")
+    doc.add_heading("Author information", level=2)
+    para(doc, "Owais Ali \u2014 ORCID 0000-0002-8414-8453.")
+    para(doc, "Laiba Tanvir \u2014 Department of Meteorology, COMSATS University Islamabad, Pakistan. "
+              "E-mail: laybasoduzai1998@gmail.com.")
     doc.add_heading("Declarations", level=2)
     para(doc, "**Funding.** The authors received no funding for this work.")
     para(doc, "**Competing interests.** The authors declare no competing interests.")
     para(doc, "**Author contributions (CRediT).** Owais Ali \u2014 conceptualization, methodology, software, "
-              "formal analysis, data curation, visualization, writing (original draft). Muhammad Shahid Iqbal "
+              "formal analysis, data curation, visualization, writing (original draft). Laiba Tanvir \u2014 "
+              "investigation, data curation, writing (review & editing). Muhammad Shahid Iqbal "
               "\u2014 conceptualization, supervision, validation, writing (review & editing).")
     para(doc, "**Data availability.** All input datasets are open-access; sources, DOIs, access dates and "
               "SHA-256 checksums are in the Supplementary Material. Derived results are in the project "
@@ -302,7 +308,7 @@ def build_supplementary():
     para(doc, "From Hotspots to Safe Harvests: A Spatially Targeted Path to Food-Water "
               "Security in Khyber Pakhtunkhwa, Pakistan", size=12, align=WD_ALIGN_PARAGRAPH.CENTER,
          italic=True, space_after=6)
-    para(doc, "Owais Ali, Muhammad Shahid Iqbal — Institute of Space Technology, Islamabad, Pakistan",
+    para(doc, "Owais Ali¹, Laiba Tanvir², Muhammad Shahid Iqbal¹ — ¹Institute of Space Technology, Islamabad; ²COMSATS University Islamabad, Pakistan",
          size=10, align=WD_ALIGN_PARAGRAPH.CENTER, italic=True, space_after=12)
     para(doc, "This document contains the expanded methods (Supplementary Methods S1–S8), three "
               "supplementary figures (Figs S1–S3), eleven supplementary tables (Tables S1–S11) of the "
@@ -444,7 +450,7 @@ def build_supplementary():
 # ================= COVER LETTER =================
 def build_cover_letter():
     doc = base_doc(line_numbers=False, spacing=1.0)
-    para(doc, "Owais Ali & Muhammad Shahid Iqbal", bold=True, size=12)
+    para(doc, "Owais Ali, Laiba Tanvir & Muhammad Shahid Iqbal", bold=True, size=12)
     para(doc, "Department of Space Science, Institute of Space Technology, Islamabad, Pakistan")
     para(doc, "shahid.iqbal@grel.ist.edu.pk", space_after=14)
     para(doc, "Dear Editor,", space_after=10)

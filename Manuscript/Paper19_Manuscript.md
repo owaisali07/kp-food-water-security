@@ -1,7 +1,7 @@
 # From Hotspots to Safe Harvests: A Spatially Targeted Path to Food-Water Security in Khyber Pakhtunkhwa, Pakistan
 
-**Authors:** Owais Ali¹, Muhammad Shahid Iqbal¹*
-**Affiliation:** ¹Department of Space Science, Institute of Space Technology, Islamabad, Pakistan
+**Authors:** Owais Ali¹, Laiba Tanvir², Muhammad Shahid Iqbal¹*
+**Affiliation:** ¹Department of Space Science, Institute of Space Technology, Islamabad, Pakistan; ²Department of Meteorology, COMSATS University Islamabad, Pakistan
 **\*Corresponding author:** Muhammad Shahid Iqbal — shahid.iqbal@grel.ist.edu.pk
 **ORCID (Owais Ali):** 0000-0002-8414-8453
 
