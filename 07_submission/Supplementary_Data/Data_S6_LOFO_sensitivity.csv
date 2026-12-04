@@ -1,0 +1,13 @@
+dropped_factor,weight,pearson_r_vs_full,mean_abs_dGWPI
+lithology,0.153,0.8207,0.171
+rainfall,0.118,0.8768,0.1504
+lulc,0.068,0.9418,0.1306
+geomorphology,0.129,0.9428,0.1369
+slope,0.081,0.944,0.1037
+lineament_density,0.099,0.9469,0.1162
+drainage_density,0.094,0.9538,0.1088
+soil_permeability,0.076,0.9613,0.1102
+twi,0.058,0.9711,0.0723
+distance_to_rivers,0.05,0.9797,0.0643
+elevation,0.042,0.9853,0.0517
+ndvi,0.033,0.9912,0.0396

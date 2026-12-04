@@ -1,4 +1,4 @@
-# Groundwater potential, GRACE-derived depletion, and drinking-water and food-security exposure in Khyber Pakhtunkhwa, Pakistan: a reproducible open-data assessment
+# From Hotspots to Safe Harvests: A Spatially Targeted Path to Food-Water Security in Khyber Pakhtunkhwa, Pakistan
 
 **Authors:** Owais Ali¹, Muhammad Shahid Iqbal¹*
 **Affiliation:** ¹Department of Space Science, Institute of Space Technology, Islamabad, Pakistan

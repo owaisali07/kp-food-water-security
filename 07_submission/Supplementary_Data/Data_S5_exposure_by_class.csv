@@ -1,0 +1,10 @@
+class,label,area_km2,population,pop_pct,cropland_km2,crop_pct
+1,LowPot-LowDep,16005.0,6287162,16.8,818.0,5.6
+2,LowPot-MedDep,12851.0,1779570,4.8,344.0,2.4
+3,LowPot-HighDep,4654.0,1040687,2.8,167.0,1.1
+4,MedPot-LowDep,10380.0,2186625,5.9,684.0,4.7
+5,MedPot-MedDep,12990.0,2434018,6.5,1016.0,7.0
+6,MedPot-HighDep,10531.0,4258974,11.4,2037.0,14.0
+7,HighPot-LowDep,7409.0,2946162,7.9,1241.0,8.5
+8,HighPot-MedDep,7838.0,2815009,7.5,1152.0,7.9
+9,HighPot-HighDep,18570.0,13620168,36.4,7089.0,48.7
