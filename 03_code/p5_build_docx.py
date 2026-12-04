@@ -162,7 +162,10 @@ def build_manuscript():
     body_md, ref_md = md.split("## References", 1)
     doc = base_doc(line_numbers=True)
     T = parse_tables_md()
-    placed_fig = set()
+    placed_fig = set(); placed_tab = set()
+    INLINE_TAB = {1: (1, "AHP conditioning-factor weights (principal eigenvector; "
+                         "consistency ratio CR = 0.012)."),
+                  2: (3, "Area, population and cropland by potential × depletion class.")}
     lines = body_md.splitlines(); i = 0; title_done = False
     while i < len(lines):
         ln = lines[i]; s = ln.strip()
@@ -207,6 +210,16 @@ def build_manuscript():
             n = int(fn)
             if n in FIGFILE and n not in placed_fig:
                 add_figure(doc, n); placed_fig.add(n)
+        for tn in re.findall(r"Table\s*(\d)", txt):       # fit required tables inline
+            n = int(tn)
+            if n in INLINE_TAB and n not in placed_tab:
+                src, capt = INLINE_TAB[n]; blk = T.get(src, {})
+                cap = doc.add_paragraph(); r = cap.add_run(f"Table {n}. "); r.font.name = SERIF
+                add_runs(cap, capt)
+                if blk.get("pipe"):
+                    add_pipe_table(doc, blk["pipe"])
+                doc.add_paragraph().paragraph_format.space_after = Pt(6)
+                placed_tab.add(n)
     for n in range(1, 8):
         if n not in placed_fig:
             add_figure(doc, n); placed_fig.add(n)
@@ -215,22 +228,9 @@ def build_manuscript():
     for n, txt in sorted(((int(a), b) for a, b in
                           re.findall(r"\[(\d+)\]\s*(.*?)(?=\n\[\d+\]|\Z)", ref_md, flags=re.S)), key=lambda x: x[0]):
         p = doc.add_paragraph(); p.paragraph_format.left_indent = Cm(0.8)
-        p.paragraph_format.first_line_indent = Cm(-0.8); p.paragraph_format.space_after = Pt(3)
+        p.paragraph_format.first_line_indent = Cm(-0.8); p.paragraph_format.space_after = Pt(1.5)
         p.paragraph_format.line_spacing = 1.0
-        add_runs(p, f"{n}. " + " ".join(txt.split()), size=10.5)
-    doc.add_page_break()
-    doc.add_heading("Tables", level=1)
-    for n in sorted(T):
-        blk = T[n]
-        cap = doc.add_paragraph(); r = cap.add_run(f"Table {n}. "); r.bold = False; r.font.name = SERIF
-        add_runs(cap, blk["cap"])
-        if blk["pipe"]:
-            add_pipe_table(doc, blk["pipe"])
-            extra = " ".join(l.strip() for l in blk["text"] if l.strip())
-            if extra: para(doc, extra, size=9, italic=True, space_after=10)
-        else:
-            add_mono_block(doc, blk["text"])
-        doc.add_paragraph().paragraph_format.space_after = Pt(6)
+        add_runs(p, f"{n}. " + " ".join(txt.split()), size=10)
     doc.save(OUT/"Manuscript.docx"); print("Manuscript.docx")
 
 # ================= TITLE PAGE =================

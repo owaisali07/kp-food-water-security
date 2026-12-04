@@ -197,7 +197,7 @@ its area in the high/very-high classes, versus the 40 % KP average), confirming 
 the humid northern alluvium**; the semi-arid Bannu basin is lower (28 %), reflecting the
 rainfall-weighting penalty, and D.I. Khan was not evaluable in the admin layer used — so H1 is
 **partially supported**. The map is robust: Monte-Carlo perturbation gives a median GWPI coefficient
-of variation of 1.6 % and a GWPZ-class stability of 84.7 % (Table 7). LOFO identifies lithology
+of variation of 1.6 % and a GWPZ-class stability of 84.7 % (Supplementary Table S9). LOFO identifies lithology
 (r = 0.82 with the full map when dropped), rainfall (0.88), LULC and geomorphology as the most
 influential factors, and NDVI/elevation the least — consistent with the AHP weights.
 
@@ -240,12 +240,12 @@ concentration ratio is 1.93 (95 % CI 1.77–2.12)** and the **cropland concentra
 (2.24–2.49)**, both excluding 1 — **hypothesis H6 is supported**. The high-potential/high-depletion
 "paradox" zone alone contains **13.6 million people (36 % of KP's population) and 7,089 km² of
 cropland (49 %)**; across all high-depletion classes the totals reach 51 % of population and 64 % of
-cropland (Table 3, Fig. 6). Peshawar-basin tubewell water quality is mostly within WHO limits (TDS
+cropland (Table 2, Fig. 6). Peshawar-basin tubewell water quality is mostly within WHO limits (TDS
 exceedance 1 %, nitrate 0 %, total hardness 10 %, pH 0 %; median TDS 352 mg L⁻¹), so the emerging
 threat is to water *quantity* rather than *quality*. Baseline depth-to-water in the Peshawar wells has
 a median of 49 m (range 5–254 m; 50 % already ≥ 50 m); labelled time-to-threshold scenarios show that
 at a 0.5 m yr⁻¹ decline the median well reaches a 50 m economic/shallow-tubewell threshold within
-decades (Table 9), though no multi-date well series exists to observe the true rate.
+decades (Supplementary Table S8), though no multi-date well series exists to observe the true rate.
 
 ---
 

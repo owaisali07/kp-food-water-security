@@ -18,7 +18,7 @@ from grid import kp_utm
 
 # ---------- typography: prefer Arial, else DejaVu Sans ----------
 def _pick_font():
-    for name in ("Arial", "Helvetica", "Liberation Sans"):
+    for name in ("Times New Roman", "DejaVu Serif", "Liberation Serif"):
         try:
             if fm.findfont(name, fallback_to_default=False):
                 return name
@@ -89,13 +89,14 @@ def _km_axes(ax):
     ax.tick_params(labelsize=8)
 
 def _scalebar(ax, length_km=100):
+    # top-left corner (white space for the KP outline) so it never overlaps the province
     x0, x1 = ax.get_xlim(); y0, y1 = ax.get_ylim()
     L = length_km*1000
-    x = x0 + (x1-x0)*0.06; y = y0 + (y1-y0)*0.05
+    x = x0 + (x1-x0)*0.04; y = y0 + (y1-y0)*0.955
     ax.add_line(Line2D([x, x+L], [y, y], color="k", lw=2.2, solid_capstyle="butt", zorder=6))
     for xx in (x, x+L/2, x+L):
-        ax.add_line(Line2D([xx, xx], [y, y+(y1-y0)*0.012], color="k", lw=1.2, zorder=6))
-    ax.text(x+L/2, y+(y1-y0)*0.022, f"{length_km} km", ha="center", va="bottom",
+        ax.add_line(Line2D([xx, xx], [y, y-(y1-y0)*0.012], color="k", lw=1.2, zorder=6))
+    ax.text(x+L/2, y-(y1-y0)*0.020, f"{length_km} km", ha="center", va="top",
             fontsize=7.5, zorder=6)
 
 def _north(ax):
