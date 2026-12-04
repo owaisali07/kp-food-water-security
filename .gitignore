@@ -36,3 +36,6 @@ Thumbs.db
 
 # ---- third-party copyrighted literature PDFs (not ours to redistribute) ----
 Literature_Review/
+
+# Word lock/owner temp files
+~$*
