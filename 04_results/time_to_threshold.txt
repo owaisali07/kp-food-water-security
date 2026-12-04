@@ -1,0 +1,8 @@
+TIME-TO-THRESHOLD (SCENARIO, labelled) — Peshawar tubewells (n=105)
+baseline DTW (survey): median 49.0 m, mean 63.2 m, range 5-254 m
+T = (z_thr - DTW0 - v*(t_now-2012))/v ; z_thr = assumed shallow-tubewell/economic limit
+median years-to-threshold by decline rate v and threshold z_thr (from 2026):
+  z_thr=50 m: v=0.1: 346.0 yr | v=0.3: 109.3 yr | v=0.5:  62.0 yr | v=1.0:  26.0 yr | (already>= 50m: 50% of wells)
+  z_thr=80 m: v=0.1: 516.0 yr | v=0.3: 162.7 yr | v=0.5: 106.0 yr | v=1.0:  48.0 yr | (already>= 80m: 30% of wells)
+SCENARIO ONLY: v is an assumed head-decline rate (no multi-date well series, dev D3);
+local v may be inferred from indicative GWSA/Sy but is not an observed well trend.

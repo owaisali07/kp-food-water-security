@@ -1,0 +1,9 @@
+KP GWSA trend (eq 8) — 4-member ensemble — WITHOUT glacier/reservoir correction
+baseline 2004.0-2010.0; gaps not interpolated; KP-scale only
+member trends (mm/yr w.e., modified MK p):
+  JPLxGLDAS   : -8.88 mm/yr  (p=4.5e-04)
+  JPLxERA5    : -6.56 mm/yr  (p=6.3e-03)
+  CSRxGLDAS   : -9.18 mm/yr  (p=2.7e-10)
+  CSRxERA5    : -7.02 mm/yr  (p=3.8e-08)
+ENSEMBLE MEAN: -7.91 +/- 1.31 mm/yr (spread of 4 members)
+Pettitt change point (ens): 2017-06 (p=0.000)

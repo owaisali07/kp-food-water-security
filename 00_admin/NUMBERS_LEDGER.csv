@@ -1,0 +1,26 @@
+quantity,source_value,manuscript_form,source_file,in_source,in_manuscript,status
+KP area km2,"100,916","100,916",gma_kp.txt,True,True,OK
+KP glacier area km2,2324.8,"2,325",glacier_kp_area.txt,True,True,OK
+KP glaciers n,3723,"3,723",glacier_kp_area.txt,True,True,OK
+AHP CR,0.0119,0.012,ahp_consistency.txt,True,True,OK
+lithology weight,0.1525,0.153,ahp_weights.csv,True,True,OK
+GWPI range max,4.70,4.70,gwpi_report.txt,True,True,OK
+benchmark kappa,0.093,0.093,benchmark_kappa.txt,True,True,OK
+GWPI well AUC,0.522,0.522,well_auc.txt,True,True,OK
+benchmark well AUC,0.527,0.527,well_auc.txt,True,True,OK
+TWSA trend mm/yr,-9.74,-9.7,grace_kp_twsa_trend.txt,True,True,OK
+GWSA raw ensemble mm/yr,-7.9,-7.9,gwsa_kp_trend.txt,True,True,OK
+GMA trend mm/yr,-4.82,-4.82,h4_corrections.txt,True,True,OK
+glacier-corrected GWSA mm/yr,-3.30,-3.3,h4_corrections.txt,True,True,OK
+bivariate HighPot-HighDep km2,18570,"18,570",integration_report.txt,True,True,OK
+bivariate HighPot-HighDep pct,18.3,18.3,integration_report.txt,True,True,OK
+Gi* sig hotspot km2,23017,"23,017",integration_report.txt,True,True,OK
+MAR priority km2,18570,"18,570",integration_report.txt,True,True,OK
+abstraction control km2,15185,"15,185",integration_report.txt,True,True,OK
+population CR,1.93,1.93,exposure_CR.txt,True,True,OK
+cropland CR,2.36,2.36,exposure_CR.txt,True,True,OK
+paradox pop,13620168,13.6 million,exposure_by_class.csv,True,True,OK
+paradox cropland km2,7089,"7,089",exposure_by_class.csv,True,True,OK
+MC GWPI CV,1.6,1.6,ahp_montecarlo.txt,True,True,OK
+MC class stability,84.7,84.7,ahp_montecarlo.txt,True,True,OK
+wells DTW median m,49.0,49 m,peshawar_wells_qc.txt,True,True,OK

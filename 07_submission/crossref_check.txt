@@ -1,0 +1,12 @@
+OK   10.1038/nclimate2425  ->  The global groundwater crisis
+OK   10.1038/s41586-018-0123-1  ->  Emerging trends in global freshwater availability
+OK   10.1038/s41586-023-06879-8  ->  Rapid groundwater decline and some cases of recovery in aquifers globa
+OK   10.1007/s10040-019-02001-3  ->  Review: Advances in groundwater potential mapping
+OK   10.1007/s11269-010-9749-y  ->  Assessment of Groundwater Potential in a Semi-Arid Region of India Usi
+OK   10.1007/s12145-015-0220-8  ->  Application of analytical hierarchy process, frequency ratio, and cert
+OK   10.1016/j.gsd.2019.03.003  ->  Comparison among influencing factor, frequency ratio, and analytical h
+OK   10.3390/rs11070824  ->  Downscaling GRACE TWSA Data into High-Resolution Groundwater Level Ano
+OK   10.1111/j.1538-4632.1995.tb00912.x  ->  Local Spatial Autocorrelation Statistics: Distributional Issues and an
+OK   10.1007/s10040-018-1841-z  ->  Sixty years of global progress in managed aquifer recharge
+
+10/10 verified

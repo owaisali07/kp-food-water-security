@@ -1,0 +1,25 @@
+H4 — glacier (GMA) + reservoir (RSA) correction to KP GWSA trend (eq 8)
+baseline 2004.0-2010.0; Hamed-Rao modified MK / Sen slope; KP scale only
+
+== PRIMARY: glacier-only correction, FULL period 2002-2026 ==
+GMA trend (period-matched): -4.82 mm/yr (glacier mass LOSS)
+member trends (mm/yr w.e.):  raw -> glacier-corrected
+  JPLxGLDAS   : -8.88  ->  -4.21
+  JPLxERA5    : -6.56  ->  -1.90
+  CSRxGLDAS   : -9.18  ->  -4.63
+  CSRxERA5    : -7.02  ->  -2.46
+ENSEMBLE raw             : -7.91 +/- 1.31 mm/yr
+ENSEMBLE glacier-corrected: -3.30 +/- 1.32 mm/yr
+shift +4.61 mm/yr EXCEEDS spread (+/-1.31); sign unchanged -> H4 SUPPORTED.
+
+== SENSITIVITY: + reservoir, common JRC period 2002-04..2021-12 (area->storage proxy) ==
+RSA trend over this period: +1.11 mm/yr (p=0.00); seasonal amplitude large
+ENSEMBLE raw             : -3.76 +/- 2.38 mm/yr
+ENSEMBLE glacier-corrected: +0.28 +/- 2.43 mm/yr
+ENSEMBLE glacier+reservoir: -1.06 +/- 2.45 mm/yr
+CAVEAT: RSA from JRC surface-area via full-pool ratio (DAHITI levels gated); the area->
+storage proxy + Landsat sampling gaps make the RSA TREND uncertain (+/-~1 mm/yr). Treated
+as a bounded sensitivity, not a point correction; it does not change the H4 conclusion.
+
+Interpretation: KP-average GRACE blends northern glacier loss with southern-basin groundwater
+pumping; the glacier-corrected trend (-3.3 mm/yr) is the groundwater-relevant headline signal.

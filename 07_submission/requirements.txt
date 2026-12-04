@@ -1,0 +1,28 @@
+# Paper 19 analysis stack (Python 3.12, Windows, venv per deviation D1)
+# Standalone GDAL/osgeo deliberately omitted: rasterio + fiona ship embedded GDAL wheels.
+numpy
+pandas
+scipy
+scikit-learn
+xgboost
+statsmodels
+pymannkendall
+rasterio
+rioxarray
+xarray
+netCDF4
+geopandas
+shapely
+pyproj
+fiona
+affine
+scikit-image
+matplotlib
+openpyxl
+requests
+tqdm
+earthaccess
+earthengine-api
+geemap
+cdsapi
+pyyaml

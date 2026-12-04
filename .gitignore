@@ -1,0 +1,38 @@
+# ---- environments / caches ----
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# ---- large input data (open-access; referenced by DOI in 00_admin/DATA_PROVENANCE.md) ----
+01_data_raw/
+02_data_processed/
+Datasets/
+
+# ---- credentials / setup notes that may contain tokens ----
+00_admin/EARTHDATA_SETUP.md
+00_admin/EE_SETUP.md
+**/download_manifest.json
+*.env
+*token*
+*secret*
+*credential*
+
+# ---- build / orchestration / session meta (not part of the science) ----
+00_admin/PROGRESS_TRACKER.md
+00_admin/PROGRESS.md
+00_admin/GAP_TABLE.csv
+00_admin/requests/
+00_admin/*.log
+memory/
+MEMORY.md
+.claude/
+*.jsonl
+
+# ---- scratch / OS ----
+scratchpad/
+.DS_Store
+Thumbs.db
+
+# ---- third-party copyrighted literature PDFs (not ours to redistribute) ----
+Literature_Review/

@@ -1,0 +1,9 @@
+INDICATIVE RF downscaling of GRACE groundwater-storage trend to 0.05 deg over KP
+training: 1010 CSR lowland cells (elev<1500 m), RF 400 trees, seed 42
+in-sample R2 (lowland pattern): 0.90; feature importance: {'rain': np.float64(0.166), 'crop': np.float64(0.401), 'pop': np.float64(0.141), 'elev': np.float64(0.291)}
+robust clip bounds (CSR 2-98 pct): -35.76 .. 0.64 mm/yr
+PRIMARY output = relative depletion-pressure quintiles (gwsa_downscaled_rel_0p05.tif)
+ILLUSTRATIVE absolute field: -23.79 .. 0.32 mm/yr, KP-mean set to -3.3
+INDICATIVE ONLY: GRACE (~3 deg) cannot resolve sub-KP structure. The field redistributes the
+GRACE-constrained KP-mean (-3.3 mm/yr, glacier-corrected) by groundwater-stress predictors;
+per-pixel absolute magnitudes are illustrative, not observed. No well validation (dev D3).

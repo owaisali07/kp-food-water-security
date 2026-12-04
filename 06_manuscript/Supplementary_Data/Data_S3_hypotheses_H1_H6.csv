@@ -1,0 +1,7 @@
+hyp,statement,metric,verdict,notes
+H1,"Alluvial basins (Peshawar,Bannu,DIKhan) highest potential","hi/vhi GWPZ share: {'Peshawar_valley': 0.72, 'Bannu': 0.28} vs KP avg 0.40",PARTIAL,Peshawar valley (Nowshera/Mardan/Swabi) strongly high-potential>KP avg; arid Bannn lower (rainfall-weighting penalty); D.I.Khan present
+H2,Same basins show steepest declines (paradox),"Spearman(GWPI,depletion)=0.39, p=1.5e-144",SUPPORTED,CAVEAT: depletion field indicative & partly predictor-driven -> association part-built-in; bivariate corroborates (HighPot-HighDep largest)
+H3,Data-driven models outperform AHP,N/A,NOT TESTABLE,open-data fallback D3: no borewell training data; FR/RF/XGBoost not trained
+H4,Glacier+reservoir correction changes N-KP GRACE trend,raw -7.91 -> glacier-corrected -3.30 (+/-1.32); shift +4.61 > spread,SUPPORTED,shift exceeds ensemble spread; reservoir bounded (D9)
+H5,Ensemble improves on published 10 m AHP map [22],"GWPI AUC 0.522 [0.39,0.65] vs benchmark 0.527 [0.42,0.63]; kappa 0.093",NOT TESTABLE / NOT SUPPORTED,"AHP-only (no ML ensemble, D3); AUCs overlap -> not beyond CI; wells in uniform basin"
+H6,Depletion hot spots over-overlap GW-dependent pop + cropland,"pop CR=1.93 [1.77,2.12]; cropland CR=2.36 [2.24,2.49]",SUPPORTED,"1000x bootstrap, both CI exclude 1"

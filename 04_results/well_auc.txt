@@ -1,0 +1,7 @@
+Well validation on 105 Peshawar tubewells (productive = discharge>median)
+GWPI (ours):      AUC=0.522  95% CI [0.387,0.647]  n=105
+Benchmark [22]:   AUC=0.527  95% CI [0.422,0.625]  n=105
+NOTE: GWPI final 12/12 (lithology=GLHYMPS 2.0 logK). Wells all in Peshawar Basin (90 m);
+within this uniform high-potential alluvium, discharge productivity has little within-basin
+variance, so both maps score near 0.5 (limitation, not a model failure).
+H5 (ensemble>benchmark): N/A here (AHP-only, no ML ensemble; open-data fallback D3).

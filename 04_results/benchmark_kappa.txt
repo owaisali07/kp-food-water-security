@@ -1,0 +1,8 @@
+Benchmark [22] vs GWPI (FINAL 12/12 factors, lithology=GLHYMPS 2.0) — KP, 90 m
+benchmark class area shares (1..4): [np.float64(0.235), np.float64(0.352), np.float64(0.284), np.float64(0.13)]
+Cohen's kappa = 0.093  (n=12348799 pixels)
+confusion matrix rows=benchmark 1..4, cols=GWPI 1..4:
+[[1101545 1158264  492261  146184]
+ [ 895004 1604291 1342988  505672]
+ [ 671595 1120711 1149919  561005]
+ [ 230106  464576  518031  386647]]

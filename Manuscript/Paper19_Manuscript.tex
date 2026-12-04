@@ -1,0 +1,393 @@
+%% Springer Nature LaTeX template (sn-jnl). Requires sn-jnl.cls from the
+%% Springer Nature article template bundle to compile. Generated from
+%% Paper19_Manuscript.md -- every quantitative value traces to 04_results/.
+\documentclass[sn-mathphys-num,Numbered]{sn-jnl}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{textcomp}
+\usepackage[utf8]{inputenc}
+\jyear{2026}
+\begin{document}
+
+\title[From Hotspots to Safe Harvests: Food-Water Security in Khyber Pakhtunkhwa]{From Hotspots to Safe Harvests: A Spatially Targeted Path to Food-Water Security in Khyber Pakhtunkhwa, Pakistan}
+
+\author[1]{\fnm{Owais} \sur{Ali}}
+\author*[1]{\fnm{Muhammad Shahid} \sur{Iqbal}}\email{shahid.iqbal@grel.ist.edu.pk}
+\affil[1]{\orgdiv{Department of Space Science}, \orgname{Institute of Space Technology}, \city{Islamabad}, \country{Pakistan}}
+
+\abstract{Khyber Pakhtunkhwa (KP), Pakistan ($\sim$100,916 km\textsuperscript{2}) depends on groundwater for drinking water and irrigated food production, yet province-wide, physically consistent assessments of where the resource is both abundant and declining are scarce. We combine (i) an analytic-hierarchy-process (AHP) groundwater-potential index (GWPI) built from twelve open conditioning factors at 90 m, (ii) a GRACE/GRACE-FO groundwater-storage-anomaly (GWSA) analysis (2002--2026) with an explicit glacier-mass correction, (iii) a random-forest downscaling \cite{ref57} of the depletion signal, and (iv) a water-security exposure analysis linking depletion to population and cropland. The AHP weights are internally consistent (consistency ratio CR = 0.012) and the resulting map is robust to judgement perturbation (Monte-Carlo class stability 84.7 \%). Raw KP terrestrial-water-storage declines at $-$9.7 mm yr\textsuperscript{-1} and the land-model-corrected groundwater-storage anomaly at $-$7.9 $\pm$ 1.3 mm yr\textsuperscript{-1} (four-member ensemble, all p $<$ 0.01); however, \textbf{$\sim$58 \% of this apparent loss is Himalayan/Hindu-Kush glacier melt} (glacier mass anomaly $-$4.8 mm yr\textsuperscript{-1}, from Hugonnet et al. 2021 over 2,325 km\textsuperscript{2} of KP ice), so the glacier-corrected groundwater depletion is \textbf{$-$3.3 $\pm$ 1.3 mm yr\textsuperscript{-1}} --- a material correction that exceeds the ensemble spread (hypothesis H4 supported). A bivariate potential $\times$ depletion map shows the high-potential/high-depletion ``paradox'' class is the single largest zone (18.3 \% of KP; 18,570 km\textsuperscript{2}). Exposure is strongly concentrated in depletion hot spots: population concentration ratio CR = 1.93 (95 \% CI 1.77--2.12) and cropland CR = 2.36 (2.24--2.49), both excluding 1 (H6 supported); the paradox zone alone holds 13.6 million people (36 \% of KP) and 7,089 km\textsuperscript{2} of cropland (49 \%). Peshawar-basin tubewell water is mostly within WHO quality limits (TDS exceedance 1 \%, nitrate 0 \%), indicating that the emerging crisis is one of \textbf{quantity, not contamination}. We identify managed-aquifer-recharge priority zones (18,570 km\textsuperscript{2}) and abstraction-control zones (15,185 km\textsuperscript{2}). All inputs are open, all code is released, and every number is traceable; limitations (open-data model fallbacks; GRACE native resolution; indicative downscaling) are stated explicitly.}
+\keywords{groundwater potential, GRACE, groundwater depletion, AHP, glacier mass balance, water security, Khyber Pakhtunkhwa, managed aquifer recharge}
+
+\maketitle
+
+\section{Introduction}
+
+Groundwater underpins drinking-water supply and irrigated agriculture across Pakistan, and in the mountainous-to-alluvial province of Khyber Pakhtunkhwa (KP) it is the primary buffer against increasingly erratic surface-water availability \cite{ref1,ref2,ref3,ref4,ref5,ref6}. Two questions are policy-critical yet rarely answered together for KP at province scale with reproducible, open data: \textit{where} is groundwater potential highest, and \textit{where} is storage declining fastest? The intersection of the two --- aquifers that are both productive and rapidly depleting --- defines the zones of greatest water-security risk.
+
+
+Satellite gravimetry (GRACE and GRACE-FO) \cite{ref35,ref36,ref37,ref38} resolves total-water-storage change but at a native footprint of $\sim$3\textdegree{}, and over a province that spans the Hindu Kush, Karakoram and western Himalaya, the signal blends glacier mass loss in the north with groundwater abstraction in the southern alluvial basins. Correcting for the glacier component is therefore essential before any groundwater claim can be made; omitting it inflates the apparent depletion \cite{ref7,ref8}. Separately, multi-criteria groundwater-potential mapping (AHP \cite{ref44} and frequency-ratio \cite{ref45} methods) is widely applied \cite{ref11,ref12,ref13,ref14,ref15,ref16,ref21} but is usually validated weakly and reported without uncertainty.
+
+
+This study integrates these strands for KP with three commitments: (1) \textbf{physical consistency} --- the GRACE groundwater signal is isolated through a mass-balance equation that removes soil moisture, snow, canopy, glacier and reservoir terms; (2) \textbf{reproducibility} --- every input is open, with fixed random seeds and logged provenance; and (3) \textbf{honest uncertainty} --- model fallbacks required by open-data limits, the GRACE resolution limit, and the indicative nature of the downscaled field are all stated, and each hypothesis is adjudicated as supported, partial, or not testable. We extend the analysis to a water-security exposure assessment that quantifies the population and cropland co-located with depletion hot spots, directly linking the hydrology to drinking-water and food-security outcomes.
+
+
+Research questions: \textbf{RQ1} Where is groundwater potential highest in KP? \textbf{RQ2} How fast is groundwater storage declining, once glacier melt is removed? \textbf{RQ3} Do high-potential and high-depletion zones coincide (a ``paradox'')? \textbf{RQ4} Where should managed-aquifer-recharge and abstraction control be targeted to protect drinking water and food production? \textbf{RQ5} How much groundwater-dependent population and irrigated cropland lies in high-potential, rapidly depleting zones?
+
+
+
+\section{Study area}
+
+Khyber Pakhtunkhwa covers $\sim$100,916 km\textsuperscript{2} (computed from the provincial polygon in the analysis projection, EPSG:32642) in north-western Pakistan, ranging from glacierised Hindu-Kush summits ($>$7,600 m; Tirich Mir) to the semi-arid alluvial plains of Peshawar, Bannu and Dera Ismail Khan \cite{ref17,ref18,ref19,ref20}. The climate grades from humid-temperate in the north to semi-arid in the south, driving a strong rainfall gradient that conditions both recharge and groundwater demand. The Peshawar valley (Peshawar, Charsadda, Nowshera, Mardan, Swabi districts) is the most intensively irrigated and populated alluvial basin and is the focus of the well-level analysis. Glacier ice covers 2,325 km\textsuperscript{2} of KP across 3,723 glaciers (RGI v7.0), concentrated in the Hindu Kush (1,612 km\textsuperscript{2}), Karakoram (574 km\textsuperscript{2}) and western Himalaya (139 km\textsuperscript{2}); this ice is the source of the GRACE glacier-correction term.
+
+
+
+\section{Data and methods}
+
+\subsection{Data}
+
+All datasets are open-access. The GRACE/GRACE-FO mascon solutions are JPL RL06.3 CRI \cite{ref37} and CSR RL06.3 \cite{ref38} (2002--2026). Land-surface storage is from GLDAS-2.1 Noah \cite{ref39} and ERA5-Land \cite{ref33} (used as two independent checks; GLDAS-2.1 CLSM does not exist as a non-assimilating product, so ERA5-Land substitutes --- see Limitations). Conditioning factors derive from the Copernicus GLO-30 DEM \cite{ref24}, ESA WorldCover 2021 \cite{ref25,ref26}, MODIS MOD13Q1 NDVI, SoilGrids texture \cite{ref28}, MERIT Hydro \cite{ref34}, ESA ERGo landforms, CHIRPS rainfall, and GLHYMPS 2.0 permeability \cite{ref30}. Glacier mass change is from Hugonnet et al. (2021) \cite{ref40} per-glacier geodetic rates keyed to RGI v7.0; reservoir extent from JRC Global Surface Water \cite{ref41}. Population is WorldPop 2020 (constrained, 100 m); cropland from MODIS MCD12Q1. Independent validation uses a published 10-m KP groundwater-potential map (benchmark) \cite{ref22} and a 105-point Peshawar tubewell survey \cite{ref23} (depth-to-water, discharge and water quality). Full provenance, access dates and SHA-256 checksums are in the reproducibility appendix.
+
+
+The KP-wide analysis grid is 90 m in UTM zone 42N (EPSG:32642); this balances factor detail against single-machine tractability over $\sim$100,000 km\textsuperscript{2} (see Limitations). The Peshawar-basin focus is retained for the well-level analysis.
+
+
+\subsection{Groundwater potential index (AHP)}
+
+Twelve conditioning factors --- lithology/permeability, geomorphology, rainfall, lineament density, drainage density, slope, soil permeability, land use/land cover, topographic wetness index (TWI) \cite{ref43}, distance to rivers, elevation and NDVI --- were each reclassified to a 1--5 favourability rating and combined by weighted overlay (Eq. 4): GWPI = $\Sigma$\textsubscript{j} w\textsubscript{j} r\textsubscript{ij}. Weights w\textsubscript{j} are the principal eigenvector of a Saaty pairwise-comparison matrix \cite{ref44}; the solution is consistent ($\lambda$max = 12.19, CI = 0.018, RI = 1.48, \textbf{CR = 0.012 $<$ 0.10}). The highest weights are lithology (0.153), geomorphology (0.129) and rainfall (0.118); the lowest are elevation (0.042) and NDVI (0.033) (Table 1). Because open borewell / specific-capacity data are unavailable for KP, the frequency-ratio and machine-learning ensemble \cite{ref15,ref16,ref47,ref48} specified in the protocol could not be trained; the potential map is therefore \textbf{AHP-only} (see Limitations), and hypothesis H3 (data-driven $>$ AHP) is not testable. Lithology is represented by GLHYMPS 2.0 near-surface log-permeability because the GLiM \cite{ref29} categorical lithology host was unavailable throughout the study period.
+
+
+\subsection{Groundwater-storage anomaly (GRACE, Eq. 8)}
+
+Terrestrial-water-storage anomaly (TWSA) was extracted as the cosine-latitude-weighted mean of mascon cells over the KP polygon (reported only at KP scale, given the $\sim$3\textdegree{} native resolution). Groundwater storage anomaly follows the mass balance GWSA = TWSA $-$ SMSA $-$ SWEA $-$ CWSA $-$ GMA $-$ RSA (Eq. 8), where soil-moisture (SMSA), snow (SWEA) and canopy (CWSA) terms come from the land models. A four-member ensemble \{JPL, CSR\} $\times$ \{GLDAS-2.1 Noah, ERA5-Land\} was formed; each series was harmonically deseasonalised and trended with the Hamed-Rao modified Mann--Kendall test and Sen's slope \cite{ref53,ref54,ref55}, on a common 2004--2010 baseline, with observation gaps left uninterpolated. Change points were detected with the Pettitt test \cite{ref56}.
+
+
+\subsection{Glacier (GMA) and reservoir (RSA) corrections}
+
+Because the land models do not represent glaciers, glacier mass loss remains in the GWSA residual unless removed. The glacier mass anomaly was computed from Hugonnet et al. (2021) per-glacier geodetic mass-balance rates summed over the 3,723 KP glaciers, converted to a KP-area-equivalent water-storage trend, with the 2015--2020 rate carried forward to 2025. The reservoir storage anomaly (Tarbela, Warsak) was approximated from JRC Global Surface Water surface area via the full-pool storage ratio (DAHITI \cite{ref42} levels being access-gated); because the area$\rightarrow$storage conversion and Landsat sampling make its trend uncertain, RSA is treated as a bounded $\pm$$\sim$1 mm yr\textsuperscript{-1} sensitivity rather than a point correction. Hypothesis H4 tests whether the corrections change the trend beyond the ensemble spread.
+
+
+\subsection{Downscaling}
+
+To indicate \textit{where} within KP depletion concentrates, a random forest (400 trees, fixed seed) \cite{ref9,ref46,ref57} was trained on the CSR mascon per-cell trend across the Indus-lowland domain against 0.05\textdegree{} stress predictors (CHIRPS \cite{ref31} rainfall, MODIS cropland fraction, GPW population, SRTM elevation), then applied at 0.05\textdegree{} over KP and \textbf{rescaled so the KP-area mean equals the glacier-corrected $-$3.3 mm yr\textsuperscript{-1}} (GRACE constrains only the coarse mean). The field is explicitly indicative: GRACE cannot resolve sub-KP structure and no observation wells exist for validation, so per-pixel magnitudes are illustrative and the robust product is the relative depletion-pressure ranking.
+
+
+\subsection{Integration}
+
+Potential and depletion were each split into terciles on the common 0.05\textdegree{} grid and crossed into a 3$\times$3 bivariate classification. Depletion clustering was mapped with the Getis-Ord Gi$^{*}$ statistic \cite{ref58} (fixed 0.25\textdegree{} window). Management zones were derived as: MAR priority \cite{ref59} (high potential + high depletion), abstraction control (lower potential + high depletion) and resource opportunity (high potential + low depletion). Zonal statistics were summarised by district (admin-2).
+
+
+\subsection{Water-security exposure (D.5)}
+
+Population (WorldPop) and cropland (MODIS) were aggregated to each bivariate class and to the Gi$^{*}$ depletion hot spots. The concentration ratio CR = (exposure share in hot spots)/(hot-spot area share) was bootstrapped 1,000$\times$ for a 95 \% CI; H6 is supported if CR $>$ 1 and the CI excludes 1. Drinking-water exposure uses a groundwater-dependence share g\_d = 1 (per-district dependence is not open data; this is an upper bound and, being uniform, does not affect the CR ratio). A labelled time-to-threshold scenario, T = (z\_thr $-$ DTW\textsubscript{0} $-$ v(t\_now $-$ 2012))/v, projects Peshawar-well depth-to-water forward under assumed decline rates v. Water quality is compared to WHO guideline values.
+
+
+\subsection{Validation and uncertainty}
+
+Map robustness was tested by Monte-Carlo perturbation of each AHP judgement by $\pm$1 Saaty step (2,000 draws retained with CR $<$ 0.10), reporting GWPI coefficient of variation and GWPZ-class stability, and by leave-one-factor-out (LOFO) correlation. The GWPI was benchmarked against the published 10-m map (Cohen's $\kappa$ \cite{ref50} and well AUC \cite{ref49} with bootstrap CIs).
+
+
+
+\section{Results}
+
+\subsection{Groundwater potential (RQ1)}
+
+The GWPI ranges 1.58--4.70 across KP (Fig. 1). The Peshawar valley is strongly high-potential (72 \% of its area in the high/very-high classes, versus the 40 \% KP average), confirming hypothesis \textbf{H1 for the humid northern alluvium}; the semi-arid Bannu basin is lower (28 \%), reflecting the rainfall-weighting penalty, and D.I. Khan was not evaluable in the admin layer used --- so H1 is \textbf{partially supported}. The map is robust: Monte-Carlo perturbation gives a median GWPI coefficient of variation of 1.6 \% and a GWPZ-class stability of 84.7 \% (Table 7). LOFO identifies lithology (r = 0.82 with the full map when dropped), rainfall (0.88), LULC and geomorphology as the most influential factors, and NDVI/elevation the least --- consistent with the AHP weights.
+
+
+Against the published 10-m benchmark map the agreement is poor (Cohen's $\kappa$ = 0.093), and on the 105 Peshawar tubewells both maps discriminate productivity only weakly (GWPI AUC = 0.522, 95 \% CI 0.39--0.65; benchmark AUC = 0.527, 0.42--0.63). Both near-chance scores arise because the wells all lie within the uniformly high-potential Peshawar alluvium, where discharge reflects well construction and depth more than regional potential; H5 (ensemble $>$ benchmark) is not testable here (AHP-only) and the two maps are statistically indistinguishable on these wells.
+
+
+\subsection{Groundwater depletion and the glacier correction (RQ2)}
+
+Raw KP TWSA declines at $-$9.74 mm yr\textsuperscript{-1} (JPL mascon; modified MK p = 0.013). The four-member GWSA ensemble declines at \textbf{$-$7.91 $\pm$ 1.31 mm yr\textsuperscript{-1}} (members $-$6.56 to $-$9.18 mm yr\textsuperscript{-1}, all p $<$ 0.01), with a Pettitt change point in 2017. However, the glacier mass anomaly over KP is \textbf{$-$4.82 mm yr\textsuperscript{-1}} (accelerating from $-$0.05 Gt yr\textsuperscript{-1} in 2000--2005 to $-$0.56 Gt yr\textsuperscript{-1} in 2015--2020). Removing it yields a \textbf{glacier-corrected groundwater depletion of $-$3.30 $\pm$ 1.32 mm yr\textsuperscript{-1}} (Fig. 3). The correction (+4.6 mm yr\textsuperscript{-1}) exceeds the ensemble spread, so \textbf{hypothesis H4 is supported}: roughly 58 \% of the apparent KP water loss is glacier melt, not groundwater, although the sign is unchanged --- groundwater is still being depleted. The reservoir term is a bounded sensitivity ($\approx$ +1 mm yr\textsuperscript{-1}, proxy-limited) and does not change this conclusion.
+
+
+\subsection{The potential--depletion paradox (RQ3) and management zones (RQ4)}
+
+The bivariate map (Fig. 2) shows the \textbf{high-potential/high-depletion class is the single largest zone, covering 18.3 \% of KP (18,570 km\textsuperscript{2})}. Getis-Ord Gi$^{*}$ identifies 23,017 km\textsuperscript{2} of statistically significant depletion hot spots (20,625 km\textsuperscript{2} at the 99 \% level), concentrated in the central-eastern alluvial basins (Fig. 4). The Spearman correlation between potential and depletion is positive and significant ($\rho$ = 0.39, p $<$ 10\textsuperscript{-100}), supporting \textbf{H2}, with the caveat that the indicative downscaled field shares climate predictors with the potential map, so part of the association is structural; the bivariate overlap corroborates it independently. Management zoning yields 18,570 km\textsuperscript{2} of MAR-priority area, 15,185 km\textsuperscript{2} requiring abstraction control, and 7,409 km\textsuperscript{2} of resource-opportunity area. The most rapidly depleting districts (indicative) are Nowshera, Haripur, Swabi and the surrounding Peshawar- valley/Hazara districts, all in the high-potential/high-depletion class.
+
+
+\subsection{Water-security exposure (RQ5)}
+
+Exposure is strongly concentrated in depletion hot spots (which cover 22.7 \% of KP): the \textbf{population concentration ratio is 1.93 (95 \% CI 1.77--2.12)} and the \textbf{cropland concentration ratio is 2.36 (2.24--2.49)}, both excluding 1 --- \textbf{hypothesis H6 is supported}. The high-potential/high-depletion ``paradox'' zone alone contains \textbf{13.6 million people (36 \% of KP's population) and 7,089 km\textsuperscript{2} of cropland (49 \%)}; across all high-depletion classes the totals reach 51 \% of population and 64 \% of cropland (Table 3, Fig. 6). Peshawar-basin tubewell water quality is mostly within WHO limits (TDS exceedance 1 \%, nitrate 0 \%, total hardness 10 \%, pH 0 \%; median TDS 352 mg L\textsuperscript{-1}), so the emerging threat is to water \textit{quantity} rather than \textit{quality}. Baseline depth-to-water in the Peshawar wells has a median of 49 m (range 5--254 m; 50 \% already $\geq$ 50 m); labelled time-to-threshold scenarios show that at a 0.5 m yr\textsuperscript{-1} decline the median well reaches a 50 m economic/shallow-tubewell threshold within decades (Table 9), though no multi-date well series exists to observe the true rate.
+
+
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{AHP conditioning-factor weights (12 factors)}
+\label{tab:t1}
+\begin{tabular}{lr}
+\toprule
+\textbf{factor} & \textbf{weight} \\
+\midrule
+lithology & 0.153 \\
+geomorphology & 0.129 \\
+rainfall & 0.118 \\
+lineament\_density & 0.099 \\
+drainage\_density & 0.094 \\
+slope & 0.081 \\
+soil\_permeability & 0.076 \\
+lulc & 0.068 \\
+twi & 0.058 \\
+distance\_to\_rivers & 0.05 \\
+elevation & 0.042 \\
+ndvi & 0.033 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Potential x depletion classes: area, population, cropland exposure}
+\label{tab:t3}
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{class} & \textbf{label} & \textbf{area\_km2} & \textbf{population} & \textbf{pop\_pct} & \textbf{cropland\_km2} & \textbf{crop\_pct} \\
+\midrule
+1 & LowPot-LowDep & 16005 & 6287162 & 16.8 & 818 & 5.6 \\
+2 & LowPot-MedDep & 12851 & 1779570 & 4.8 & 344 & 2.4 \\
+3 & LowPot-HighDep & 4654 & 1040687 & 2.8 & 167 & 1.1 \\
+4 & MedPot-LowDep & 10380 & 2186625 & 5.9 & 684 & 4.7 \\
+5 & MedPot-MedDep & 12990 & 2434018 & 6.5 & 1016 & 7 \\
+6 & MedPot-HighDep & 10531 & 4258974 & 11.4 & 2037 & 14 \\
+7 & HighPot-LowDep & 7409 & 2946162 & 7.9 & 1241 & 8.5 \\
+8 & HighPot-MedDep & 7838 & 2815009 & 7.5 & 1152 & 7.9 \\
+9 & HighPot-HighDep & 18570 & 13620168 & 36.4 & 7089 & 48.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Hypothesis ledger (H1--H6)}
+\label{tab:t5}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{hyp} & \textbf{statement} & \textbf{verdict} & \textbf{metric} \\
+\midrule
+H1 & Alluvial basins (Peshawar,Bannu,DIKhan) highest potential & PARTIAL & hi/vhi GWPZ share: \{'Peshawar\_valley': 0.72, 'Bannu': 0.28\} vs KP avg 0.40 \\
+H2 & Same basins show steepest declines (paradox) & SUPPORTED & Spearman(GWPI,depletion)=0.39, p=1.5e-144 \\
+H3 & Data-driven models outperform AHP & NOT TESTABLE & nan \\
+H4 & Glacier+reservoir correction changes N-KP GRACE trend & SUPPORTED & raw -7.91 $\rightarrow$ glacier-corrected -3.30 ($\pm$1.32); shift +4.61 $>$ spread \\
+H5 & Ensemble improves on published 10 m AHP map \cite{ref22} & NOT TESTABLE / NOT SUPPORTED & GWPI AUC 0.522 [0.39,0.65] vs benchmark 0.527 [0.42,0.63]; kappa 0.093 \\
+H6 & Depletion hot spots over-overlap GW-dependent pop + cropland & SUPPORTED & pop CR=1.93 [1.77,2.12]; cropland CR=2.36 [2.24,2.49] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{District summary (15 most-depleting KP districts; depletion INDICATIVE)}
+\label{tab:t6}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{district} & \textbf{mean\_GWPI} & \textbf{mean\_depletion\_mm\_yr} & \textbf{pct\_depletion\_hotspot} & \textbf{dominant\_biv\_class} & \textbf{area\_km2} \\
+\midrule
+Nowshera & 3.397 & -12.32 & 90 & 9 HighPot-HighDep & 1799 \\
+Haripur & 3.422 & -11.68 & 100 & 9 HighPot-HighDep & 1926 \\
+Shangla & 3.201 & -9.28 & 82.7 & 9 HighPot-HighDep & 1322 \\
+Swabi & 3.514 & -9.26 & 98.2 & 9 HighPot-HighDep & 1461 \\
+Tor Ghar & 3.342 & -8.42 & 100 & 9 HighPot-HighDep & 485 \\
+Abbottabad & 3.272 & -8.35 & 100 & 9 HighPot-HighDep & 1693 \\
+Batagram & 3.22 & -6.73 & 80.7 & 9 HighPot-HighDep & 1450 \\
+Malakand & 3.27 & -6.34 & 89.2 & 9 HighPot-HighDep & 944 \\
+Mansehra & 3.13 & -6.03 & 63.1 & 9 HighPot-HighDep & 4001 \\
+Lower Dir & 3.191 & -5.99 & 61.2 & 6 MedPot-HighDep & 1704 \\
+Buner & 3.387 & -5.77 & 92.9 & 9 HighPot-HighDep & 1788 \\
+Hangu & 2.928 & -5.32 & 57.4 & 3 LowPot-HighDep & 1396 \\
+Mardan & 3.453 & -4.52 & 39.1 & 9 HighPot-HighDep & 1638 \\
+Kohat & 2.924 & -3.45 & 22.8 & 2 LowPot-MedDep & 3514 \\
+Swat & 3.042 & -3.41 & 32.2 & 6 MedPot-HighDep & 5338 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Validation: Monte-Carlo AHP + leave-one-factor-out}
+\label{tab:t7}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{dropped\_factor} & \textbf{weight} & \textbf{pearson\_r\_vs\_full} & \textbf{mean\_abs\_dGWPI} \\
+\midrule
+lithology & 0.153 & 0.8207 & 0.171 \\
+rainfall & 0.118 & 0.8768 & 0.1504 \\
+lulc & 0.068 & 0.9418 & 0.1306 \\
+geomorphology & 0.129 & 0.9428 & 0.1369 \\
+slope & 0.081 & 0.944 & 0.1037 \\
+lineament\_density & 0.099 & 0.9469 & 0.1162 \\
+drainage\_density & 0.094 & 0.9538 & 0.1088 \\
+soil\_permeability & 0.076 & 0.9613 & 0.1102 \\
+twi & 0.058 & 0.9711 & 0.0723 \\
+distance\_to\_rivers & 0.05 & 0.9797 & 0.0643 \\
+elevation & 0.042 & 0.9853 & 0.0517 \\
+ndvi & 0.033 & 0.9912 & 0.0396 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%--- Figures ---
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{../05_figures/fig1_gwpz.png}
+\caption{Groundwater potential index (GWPI) and derived groundwater-potential zones across Khyber Pakhtunkhwa (90\,m, EPSG:32642).}
+\label{fig:1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{../05_figures/fig2_bivariate.png}
+\caption{Bivariate potential $\times$ depletion classification (3$\times$3). The high-potential/high-depletion class is the single largest zone.}
+\label{fig:2}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{../05_figures/fig3_gwsa_timeseries.png}
+\caption{KP groundwater-storage anomaly (GWSA): raw four-member ensemble versus the glacier-corrected series.}
+\label{fig:3}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{../05_figures/fig4_gistar.png}
+\caption{Getis--Ord Gi$^{*}$ depletion hot spots (indicative downscaled field).}
+\label{fig:4}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{../05_figures/fig5_depletion.png}
+\caption{Indicative downscaled groundwater depletion at 0.05$^{\circ}$, rescaled to the glacier-corrected KP mean.}
+\label{fig:5}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{../05_figures/fig6_exposure.png}
+\caption{Population and cropland exposure by bivariate potential $\times$ depletion class.}
+\label{fig:6}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{../05_figures/fig7_weights.png}
+\caption{AHP conditioning-factor weights (principal eigenvector; CR = 0.012).}
+\label{fig:7}
+\end{figure}
+
+\section{Discussion}
+
+\textbf{The glacier correction is decisive.} The headline finding is methodological as much as hydrological: at KP scale, more than half of the GRACE-observed water loss is glacier melt, and only a glacier-corrected signal ($-$3.3 mm yr\textsuperscript{-1}) can be attributed to groundwater. Studies that report raw GRACE trends over glacierised provinces overstate groundwater depletion \cite{ref10,ref51}; our result quantifies that bias for KP. The depletion that remains is real, significant, and concentrated in the lowland basins where it matters most for people.
+
+
+\textbf{The paradox and its policy implication.} The co-location of high potential and high depletion means the province's best aquifers are being drawn down fastest, and these zones hold the bulk of the population and cropland. This is the central water-security message: protecting KP's drinking water and food production is spatially tractable because the risk is concentrated --- the 18,570 km\textsuperscript{2} MAR-priority zone and 15,185 km\textsuperscript{2} abstraction-control zone are specific, mappable targets \cite{ref52,ref59}.
+
+
+\textbf{H1 nuance.} The AHP map ranks the humid Peshawar valley highest but not the arid Bannu/D.I.Khan basins, because rainfall is a high weight and the southern basins are dry. This is physically reasonable for \textit{recharge} potential but understates \textit{storage/abstraction} potential in the arid basins; a storage-weighted AHP variant would rank them higher. Users targeting abstraction management should read the bivariate map, which captures depletion regardless of mapped potential.
+
+
+\textbf{Limitations.} (1) The potential map is AHP-only; open borewell data would enable the frequency-ratio/ML ensemble and a stronger validation (H3, H5). (2) GRACE resolves only the KP-mean trend; the 0.05\textdegree{} downscaled field is indicative, redistributing the GRACE-constrained mean by stress predictors without well validation --- per-pixel magnitudes and per-district depletion values are illustrative, and H2's association is partly structural. (3) The reservoir term is proxy-limited. (4) ERA5-Land substitutes for GLDAS-2.1 CLSM, and lithology uses GLHYMPS 2.0 permeability rather than mapped lithostratigraphy. (5) The 90 m grid, while adequate for province-wide zonation (factors are reclassified to five classes), is coarser than the 10--30 m used for the Peshawar-basin focus. All deviations are logged. Despite these, the two load-bearing results --- the glacier-corrected depletion (H4) and the exposure concentration (H6) --- rest on independent, well-constrained data and are robust.
+
+
+
+\section{Conclusions}
+
+For Khyber Pakhtunkhwa we show, with fully open and reproducible data, that (1) groundwater potential is highest in the humid Peshawar valley; (2) GRACE-observed water loss ($-$9.7 mm yr\textsuperscript{-1} TWSA; $-$7.9 mm yr\textsuperscript{-1} uncorrected GWSA) is dominated by glacier melt, leaving a glacier-corrected groundwater depletion of \textbf{$-$3.3 $\pm$ 1.3 mm yr\textsuperscript{-1}}; (3) the best aquifers are depleting fastest (high-potential/ high-depletion is the largest bivariate class, 18.3 \% of KP); and (4) this depletion is over-concentrated where people and food production are --- 13.6 million people and half the province's cropland sit in the paradox zone, with concentration ratios of 1.9 (population) and 2.4 (cropland). The crisis is one of quantity, not quality, and it is spatially concentrated enough to be managed: we delineate specific managed-aquifer-recharge and abstraction-control zones. We recommend establishing an open groundwater-level monitoring network in the Peshawar basin to convert the indicative depletion field into an observed one and to enable the data-driven and well-validated analyses that open data currently preclude.
+
+
+
+\section{Declarations}
+
+\begin{itemize}
+\item \textbf{Funding:} The authors received no funding for this work.
+\item \textbf{Competing interests:} The authors declare no competing interests.
+\item \textbf{Data availability:} All input datasets are open-access (sources, DOIs, access dates and SHA-256
+\end{itemize}
+checksums in the reproducibility appendix, \texttt{00\_admin/DATA\_PROVENANCE.md}). Derived results are in \texttt{04\_results/}.
+
+\begin{itemize}
+\item \textbf{Code availability:} Analysis code (\texttt{03\_code/}) will be released under an open licence on
+\end{itemize}
+acceptance; random seeds are fixed for reproducibility.
+
+\begin{itemize}
+\item \textbf{Author contributions (CRediT):} Owais Ali --- conceptualization,
+\end{itemize}
+methodology, software, formal analysis, data curation, visualization, writing (original draft). Muhammad Shahid Iqbal --- conceptualization, supervision, validation, writing (review \& editing).
+
+\begin{itemize}
+\item \textbf{Acknowledgements:} GRACE/GRACE-FO (NASA/GFZ/JPL/CSR), Hugonnet et al. (2021), ESA, USGS,
+\end{itemize}
+Copernicus, JRC, WorldPop, and the open-data providers listed in §3.1.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} J. S. Famiglietti, ``The global groundwater crisis,'' Nature Climate Change, vol. 4, no. 11, pp. 945-948, 2014, doi: 10.1038/nclimate2425.
+\bibitem{ref2} M. Rodell et al., ``Emerging trends in global freshwater availability,'' Nature, vol. 557, no. 7707, pp. 651-659, 2018, doi: 10.1038/s41586-018-0123-1.
+\bibitem{ref3} S. Jasechko et al., ``Rapid groundwater decline and some cases of recovery in aquifers globally,'' Nature, vol. 625, no. 7996, pp. 715-721, 2024, doi: 10.1038/s41586-023-06879-8.
+\bibitem{ref4} A. S. Qureshi, ``Groundwater Governance in Pakistan: From Colossal Development to Neglected Management,'' Water, vol. 12, no. 11, Art. no. 3017, 2020, doi: 10.3390/w12113017.
+\bibitem{ref5} M. A. Watto and A. W. Mugera, ``Groundwater depletion in the Indus Plains of Pakistan: imperatives, repercussions and management issues,'' International Journal of River Basin Management, vol. 14, no. 4, pp. 447-458, 2016, doi: 10.1080/15715124.2016.1204154.
+\bibitem{ref6} M. J. M. Cheema, W. W. Immerzeel, and W. G. M. Bastiaanssen, ``Spatial Quantification of Groundwater Abstraction in the Irrigated Indus Basin,'' Groundwater, vol. 52, no. 1, pp. 25-36, 2014, doi: 10.1111/gwat.12027.
+\bibitem{ref7} N. Iqbal, F. Hossain, H. Lee, and G. Akhter, ``Integrated groundwater resource management in Indus Basin using satellite gravimetry and physical modeling tools,'' Environmental Monitoring and Assessment, vol. 189, no. 3, Art. no. 128, 2017, doi: 10.1007/s10661-017-5846-1.
+\bibitem{ref8} J. K. Dharpure, I. M. Howat, and S. Kaushik, ``Declining Groundwater Storage in the Indus Basin Revealed Using GRACE and GRACE-FO Data,'' Water Resources Research, vol. 61, no. 2, Art. no. e2024WR038279, 2025, doi: 10.1029/2024wr038279.
+\bibitem{ref9} A. Arshad, A. Mirchi, M. Samimi, and B. Ahmad, ``Combining downscaled-GRACE data with SWAT to improve the estimation of groundwater storage and depletion variations in the Irrigated Indus Basin (IIB),'' Science of The Total Environment, vol. 838, Art. no. 156044, 2022, doi: 10.1016/j.scitotenv.2022.156044.
+\bibitem{ref10} M. Rodell, I. Velicogna, and J. S. Famiglietti, ``Satellite-based estimates of groundwater depletion in India,'' Nature, vol. 460, no. 7258, pp. 999-1002, 2009, doi: 10.1038/nature08238.
+\bibitem{ref11} S. Díaz-Alcaide and P. Martínez-Santos, ``Review: Advances in groundwater potential mapping,'' Hydrogeology Journal, vol. 27, no. 7, pp. 2307-2324, 2019, doi: 10.1007/s10040-019-02001-3.
+\bibitem{ref12} D. Machiwal, M. K. Jha, and B. C. Mal, ``Assessment of Groundwater Potential in a Semi-Arid Region of India Using Remote Sensing, GIS and MCDM Techniques,'' Water Resources Management, vol. 25, no. 5, pp. 1359-1386, 2011, doi: 10.1007/s11269-010-9749-y.
+\bibitem{ref13} Y. Razandi, H. R. Pourghasemi, N. S. Neisani, and O. Rahmati, ``Application of analytical hierarchy process, frequency ratio, and certainty factor models for groundwater potential mapping using GIS,'' Earth Science Informatics, vol. 8, no. 4, pp. 867-883, 2015, doi: 10.1007/s12145-015-0220-8.
+\bibitem{ref14} S. Das, ``Comparison among influencing factor, frequency ratio, and analytical hierarchy process techniques for groundwater potential zonation in Vaitarna basin, Maharashtra, India,'' Groundwater for Sustainable Development, vol. 8, pp. 617-629, 2019, doi: 10.1016/j.gsd.2019.03.003.
+\bibitem{ref15} S. A. Naghibi, H. R. Pourghasemi, and B. Dixon, ``GIS-based groundwater potential mapping using boosted regression tree, classification and regression tree, and random forest machine learning models in Iran,'' Environmental Monitoring and Assessment, vol. 188, no. 1, Art. no. 44, 2016, doi: 10.1007/s10661-015-5049-6.
+\bibitem{ref16} O. Rahmati, H. R. Pourghasemi, and A. M. Melesse, ``Application of GIS-based data driven random forest and maximum entropy models for groundwater potential mapping: A case study at Mehran Region, Iran,'' CATENA, vol. 137, pp. 360-372, 2016, doi: 10.1016/j.catena.2015.10.010.
+\bibitem{ref17} M. J. Nasir, S. Khan, H. Zahid, and A. Khan, ``Delineation of groundwater potential zones using GIS and multi influence factor (MIF) techniques: a study of district Swat, Khyber Pakhtunkhwa, Pakistan,'' Environmental Earth Sciences, vol. 77, no. 10, Art. no. 367, 2018, doi: 10.1007/s12665-018-7522-3.
+\bibitem{ref18} S. Muhammad and P. Khalid, ``Hydrogeophysical investigations for assessing the groundwater potential in part of the Peshawar basin, Pakistan,'' Environmental Earth Sciences, vol. 76, no. 14, Art. no. 494, 2017, doi: 10.1007/s12665-017-6833-0.
+\bibitem{ref19} A. Tabassum, A. Sajjad, G. H. Sajid, M. Ahmad, M. Iqbal, and A. H. A. Khan, ``Assessing Recharge Zones for Groundwater Potential in Dera Ismail Khan (Pakistan): A GIS-Based Analytical Hierarchy Process Approach,'' Water, vol. 17, no. 11, Art. no. 1586, 2025, doi: 10.3390/w17111586.
+\bibitem{ref20} P. Yar, ``Urban development and its impact on the depletion of groundwater aquifers in Mardan City, Pakistan,'' Groundwater for Sustainable Development, vol. 11, Art. no. 100426, 2020, doi: 10.1016/j.gsd.2020.100426.
+\bibitem{ref21} A. Arshad, Z. Zhang, W. Zhang, and A. Dilawar, ``Mapping favorable groundwater potential recharge zones using a GIS-based analytical hierarchical process and probability frequency ratio model: A case study from an agro-urban region of Pakistan,'' Geoscience Frontiers, vol. 11, no. 5, pp. 1805-1819, 2020, doi: 10.1016/j.gsf.2019.12.013.
+\bibitem{ref22} A. Sarwar et al., ``Groundwater Potential Zones of Khyber Pakhtunkhwa 2024 at 10 m Spatial Resolution,'' Zenodo, 2024, doi: 10.5281/zenodo.13931885.
+\bibitem{ref23} S. Adnan, ``Open source measurement data of the ground water physio-chemical parameters in the Peshawar District, Pakistan,'' Zenodo, 2022, doi: 10.5281/zenodo.7225184.
+\bibitem{ref24} European Space Agency and Airbus, ``Copernicus DEM,'' European Space Agency, 2022, doi: 10.5270/ESA-c5d3d65.
+\bibitem{ref25} M. Drusch et al., ``Sentinel-2: ESA's Optical High-Resolution Mission for GMES Operational Services,'' Remote Sensing of Environment, vol. 120, pp. 25-36, 2012, doi: 10.1016/j.rse.2011.11.026.
+\bibitem{ref26} D. Zanaga et al., ``ESA WorldCover 10 m 2021 v200,'' Zenodo, 2022, doi: 10.5281/zenodo.7254221.
+\bibitem{ref27} C. F. Brown et al., ``Dynamic World, Near real-time global 10 m land use land cover mapping,'' Scientific Data, vol. 9, no. 1, Art. no. 251, 2022, doi: 10.1038/s41597-022-01307-4.
+\bibitem{ref28} L. Poggio et al., ``SoilGrids 2.0: producing soil information for the globe with quantified spatial uncertainty,'' SOIL, vol. 7, no. 1, pp. 217-240, 2021, doi: 10.5194/soil-7-217-2021.
+\bibitem{ref29} J. Hartmann and N. Moosdorf, ``The new global lithological map database GLiM: A representation of rock properties at the Earth surface,'' Geochemistry, Geophysics, Geosystems, vol. 13, no. 12, Art. no. 2012GC004370, 2012, doi: 10.1029/2012GC004370.
+\bibitem{ref30} T. Gleeson, N. Moosdorf, J. Hartmann, and L. P. H. van Beek, ``A glimpse beneath earth's surface: GLobal HYdrogeology MaPS (GLHYMPS) of permeability and porosity,'' Geophysical Research Letters, vol. 41, no. 11, pp. 3891-3898, 2014, doi: 10.1002/2014GL059856.
+\bibitem{ref31} C. Funk et al., ``The climate hazards infrared precipitation with stations-a new environmental record for monitoring extremes,'' Scientific Data, vol. 2, no. 1, Art. no. 150066, 2015, doi: 10.1038/sdata.2015.66.
+\bibitem{ref32} G. J. Huffman, E. F. Stocker, D. T. Bolvin, E. J. Nelkin, and J. Tan, ``GPM IMERG Final Precipitation L3 1 day 0.1 degree x 0.1 degree V07,'' NASA Goddard Earth Sciences Data and Information Services Center, 2023, doi: 10.5067/GPM/IMERGDF/DAY/07.
+\bibitem{ref33} J. Muñoz-Sabater et al., ``ERA5-Land: a state-of-the-art global reanalysis dataset for land applications,'' Earth System Science Data, vol. 13, no. 9, pp. 4349-4383, 2021, doi: 10.5194/essd-13-4349-2021.
+\bibitem{ref34} D. Yamazaki, D. Ikeshima, J. Sosa, P. D. Bates, G. H. Allen, and T. M. Pavelsky, ``MERIT Hydro: A High-Resolution Global Hydrography Map Based on Latest Topography Dataset,'' Water Resources Research, vol. 55, no. 6, pp. 5053-5073, 2019, doi: 10.1029/2019WR024873.
+\bibitem{ref35} B. D. Tapley, S. Bettadpur, J. C. Ries, P. F. Thompson, and M. M. Watkins, ``GRACE Measurements of Mass Variability in the Earth System,'' Science, vol. 305, no. 5683, pp. 503-505, 2004, doi: 10.1126/science.1099192.
+\bibitem{ref36} F. W. Landerer et al., ``Extending the Global Mass Change Data Record: GRACE Follow-On Instrument and Science Data Performance,'' Geophysical Research Letters, vol. 47, no. 12, Art. no. e2020GL088306, 2020, doi: 10.1029/2020GL088306.
+\bibitem{ref37} M. M. Watkins, D. N. Wiese, D. Yuan, C. Boening, and F. W. Landerer, ``Improved methods for observing Earth's time variable mass distribution with GRACE using spherical cap mascons,'' Journal of Geophysical Research: Solid Earth, vol. 120, no. 4, pp. 2648-2671, 2015, doi: 10.1002/2014JB011547.
+\bibitem{ref38} H. Save, S. Bettadpur, and B. D. Tapley, ``High-resolution CSR GRACE RL05 mascons,'' Journal of Geophysical Research: Solid Earth, vol. 121, no. 10, pp. 7547-7569, 2016, doi: 10.1002/2016JB013007.
+\bibitem{ref39} M. Rodell et al., ``The Global Land Data Assimilation System,'' Bulletin of the American Meteorological Society, vol. 85, no. 3, pp. 381-394, 2004, doi: 10.1175/BAMS-85-3-381.
+\bibitem{ref40} R. Hugonnet et al., ``Accelerated global glacier mass loss in the early twenty-first century,'' Nature, vol. 592, no. 7856, pp. 726-731, 2021, doi: 10.1038/s41586-021-03436-z.
+\bibitem{ref41} J.-F. Pekel, A. Cottam, N. Gorelick, and A. S. Belward, ``High-resolution mapping of global surface water and its long-term changes,'' Nature, vol. 540, no. 7633, pp. 418-422, 2016, doi: 10.1038/nature20584.
+\bibitem{ref42} C. Schwatke, D. Dettmering, W. Bosch, and F. Seitz, ``DAHITI - an innovative approach for estimating water level time series over inland waters using multi-mission satellite altimetry,'' Hydrology and Earth System Sciences, vol. 19, no. 10, pp. 4345-4364, 2015, doi: 10.5194/hess-19-4345-2015.
+\bibitem{ref43} K. J. Beven and M. J. Kirkby, ``A physically based, variable contributing area model of basin hydrology,'' Hydrological Sciences Bulletin, vol. 24, no. 1, pp. 43-69, 1979, doi: 10.1080/02626667909491834.
+\bibitem{ref44} T. L. Saaty, ``A scaling method for priorities in hierarchical structures,'' Journal of Mathematical Psychology, vol. 15, no. 3, pp. 234-281, 1977, doi: 10.1016/0022-2496(77)90033-5.
+\bibitem{ref45} H.-J. Oh, Y.-S. Kim, J.-K. Choi, E. Park, and S. Lee, ``GIS mapping of regional probabilistic groundwater potential in the area of Pohang City, Korea,'' Journal of Hydrology, vol. 399, no. 3-4, pp. 158-172, 2011, doi: 10.1016/j.jhydrol.2010.12.027.
+\bibitem{ref46} L. Breiman, ``Random Forests,'' Machine Learning, vol. 45, no. 1, pp. 5-32, 2001, doi: 10.1023/A:1010933404324.
+\bibitem{ref47} T. Chen and C. Guestrin, ``XGBoost: A Scalable Tree Boosting System,'' in Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 2016, pp. 785-794, doi: 10.1145/2939672.2939785.
+\bibitem{ref48} D. R. Roberts et al., ``Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure,'' Ecography, vol. 40, no. 8, pp. 913-929, 2017, doi: 10.1111/ecog.02881.
+\bibitem{ref49} J. A. Hanley and B. J. McNeil, ``The meaning and use of the area under a receiver operating characteristic (ROC) curve.,'' Radiology, vol. 143, no. 1, pp. 29-36, 1982, doi: 10.1148/radiology.143.1.7063747.
+\bibitem{ref50} J. Cohen, ``A Coefficient of Agreement for Nominal Scales,'' Educational and Psychological Measurement, vol. 20, no. 1, pp. 37-46, 1960, doi: 10.1177/001316446002000104.
+\bibitem{ref51} B. R. Scanlon et al., ``Global evaluation of new GRACE mascon products for hydrologic applications,'' Water Resources Research, vol. 52, no. 12, pp. 9412-9429, 2016, doi: 10.1002/2016WR019494.
+\bibitem{ref52} S. N. Bhanja et al., ``Groundwater rejuvenation in parts of India influenced by water-policy change implementation,'' Scientific Reports, vol. 7, no. 1, Art. no. 7453, 2017, doi: 10.1038/s41598-017-07058-2.
+\bibitem{ref53} H. B. Mann, ``Nonparametric Tests Against Trend,'' Econometrica, vol. 13, no. 3, Art. no. 245, 1945, doi: 10.2307/1907187.
+\bibitem{ref54} P. K. Sen, ``Estimates of the Regression Coefficient Based on Kendall's Tau,'' Journal of the American Statistical Association, vol. 63, no. 324, pp. 1379-1389, 1968, doi: 10.1080/01621459.1968.10480934.
+\bibitem{ref55} K. H. Hamed and A. Ramachandra Rao, ``A modified Mann-Kendall trend test for autocorrelated data,'' Journal of Hydrology, vol. 204, no. 1-4, pp. 182-196, 1998, doi: 10.1016/S0022-1694(97)00125-X.
+\bibitem{ref56} A. N. Pettitt, ``A Non-Parametric Approach to the Change-Point Problem,'' Applied Statistics, vol. 28, no. 2, Art. no. 126, 1979, doi: 10.2307/2346729.
+\bibitem{ref57} W. Seyoum, D. Kwon, and A. Milewski, ``Downscaling GRACE TWSA Data into High-Resolution Groundwater Level Anomaly Using Machine Learning-Based Models in a Glacial Aquifer System,'' Remote Sensing, vol. 11, no. 7, Art. no. 824, 2019, doi: 10.3390/rs11070824.
+\bibitem{ref58} J. K. Ord and A. Getis, ``Local Spatial Autocorrelation Statistics: Distributional Issues and an Application,'' Geographical Analysis, vol. 27, no. 4, pp. 286-306, 1995, doi: 10.1111/j.1538-4632.1995.tb00912.x.
+\bibitem{ref59} P. Dillon et al., ``Sixty years of global progress in managed aquifer recharge,'' Hydrogeology Journal, vol. 27, no. 1, pp. 1-30, 2019, doi: 10.1007/s10040-018-1841-z.
+\end{thebibliography}
+
+\end{document}

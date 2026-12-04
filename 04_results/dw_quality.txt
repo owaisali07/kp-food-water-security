@@ -1,0 +1,5 @@
+DRINKING-WATER QUALITY CONTEXT — Peshawar tubewells vs WHO guidelines
+  TDS: 1% exceed WHO 1000 (median 351, max 1769)
+  NO3: 0% exceed WHO 50 (median 22, max 42)
+  hardness: 10% exceed WHO 500 (median 360, max 770)
+  pH: 0% outside 6.5-8.5 (median 7.7)

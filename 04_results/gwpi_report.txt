@@ -1,0 +1,10 @@
+STATUS: FINAL (12/12)
+GWPI computed from 12/12 factors (weights renormalised over available).
+missing: none
+GWPI range 1.580..4.703
+class pixel counts (1=very low .. 5=very high):
+  class 1: 2491727
+  class 2: 2490962
+  class 3: 2490572
+  class 4: 2493660
+  class 5: 2491734

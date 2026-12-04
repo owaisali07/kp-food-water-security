@@ -1,0 +1,10 @@
+RESERVOIR STORAGE ANOMALY (RSA) over KP — JRC GSW MonthlyHistory 2002-2021
+KP land area for storage-equivalent: 100,916 km2
+
+Tarbela: full-pool 260.0 km2 / 11.6 km3 live; JRC mean water area 154.5 km2 (n=191 valid months)
+Warsak: full-pool 9.0 km2 / 0.034 km3 live; JRC mean water area 3.9 km2 (n=185 valid months)
+
+RSA seasonal amplitude over KP: 102.08 mm w.e. (full reservoir range)
+RSA TREND over KP: +1.108 mm/yr (p=0.00)
+-> small vs glacier/groundwater terms; managed reservoirs are near-stationary.
+NOTE: area->storage via full-pool ratio (DAHITI levels gated); approximation, dev-logged.

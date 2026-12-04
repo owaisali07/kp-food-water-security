@@ -1,0 +1,12 @@
+file,description,data_rows
+Data_S1_AHP_pairwise_matrix.csv,AHP Saaty pairwise-comparison matrix (12 conditioning factors).,12
+Data_S2_AHP_factor_weights.csv,AHP eigenvector weights per factor (CR = 0.012).,12
+Data_S3_hypotheses_H1_H6.csv,"Hypothesis ledger H1-H6: statement, verdict, supporting metric.",6
+Data_S4_district_summary.csv,"Per-district (admin-2) mean GWPI, indicative depletion, hot-spot share, dominant bivariate class, area.",35
+Data_S5_exposure_by_class.csv,"Area, population and cropland by the 3x3 potential x depletion class.",9
+Data_S6_LOFO_sensitivity.csv,Leave-one-factor-out sensitivity of the GWPI.,12
+Data_S7_GWSA_ensemble_timeseries.csv,"KP groundwater-storage-anomaly monthly series, 4-member ensemble (Eq. 8).",260
+Data_S8_GRACE_TWSA_timeseries.csv,KP terrestrial-water-storage-anomaly monthly series (GRACE/GRACE-FO).,261
+Data_S9_glacier_mass_anomaly_series.csv,KP glacier-mass-anomaly monthly series (Hugonnet et al. 2021).,260
+Data_S10_KP_glaciers.csv,KP glacier inventory used for the glacier correction (RGI v7.0).,3723
+Data_S11_data_inventory.csv,"Input dataset inventory (source, resolution, period, access).",9

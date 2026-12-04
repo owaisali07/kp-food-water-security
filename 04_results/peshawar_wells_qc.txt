@@ -1,0 +1,10 @@
+Peshawar tubewells [23] QC summary
+n_wells = 105
+coord_flags = 0, dtw_flags = 3, discharge_flags = 0
+discharge_gph: min=3000 med=5000 max=8000
+dtw_m_2012: min=5.0 med=49.0 max=254.0
+productive (discharge>median): 36 of 105
+unique union councils = 80
+tds_mgl: median=352.00 | > limit(1000): 1 wells
+nitrate_mgl: median=22.43 | > limit(50): 0 wells
+turbidity_ntu: median=0.44 | > limit(5): 3 wells

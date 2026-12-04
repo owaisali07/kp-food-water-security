@@ -1,0 +1,8 @@
+Glacierized area within KP (RGI v7.0, centroid-in-polygon)
+glaciers: 3723
+total area: 2324.8 km2
+elevation range of KP glaciers: zmin 3019 m .. zmax 7682 m
+area by RGI O2 subregion:
+  14-01:   1612.1 km2  (2801 glaciers)
+  14-02:    573.7 km2  (328 glaciers)
+  14-03:    139.1 km2  (594 glaciers)

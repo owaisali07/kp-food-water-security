@@ -1,0 +1,36 @@
+  @page { size: Letter; margin: 0.75in 0.62in 0.9in 0.62in; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 10pt; line-height: 1.16; color: #000; margin: 0; }
+  .title { font-size: 24pt; text-align: center; line-height: 1.12; margin: 0 0 4pt 0; font-weight: normal; }
+  .subtitle { text-align: center; font-style: italic; font-size: 10pt; margin-bottom: 10pt; }
+  .author { text-align: center; font-size: 11pt; line-height: 1.25; margin-bottom: 14pt; }
+  .author .aff { font-style: italic; font-size: 10pt; }
+  .author .em { font-size: 10pt; }
+  .cols { column-count: 2; column-gap: 0.25in; column-fill: balance; text-align: justify; hyphens: auto; }
+  h2 { font-size: 10pt; font-weight: normal; text-align: center; font-variant: small-caps; letter-spacing: .2pt; margin: 10pt 0 5pt 0; break-after: avoid; }
+  h3 { font-size: 10pt; font-weight: normal; font-style: italic; margin: 6pt 0 2pt 0; break-after: avoid; }
+  p { margin: 0; text-indent: 1em; }
+  p.noind { text-indent: 0; }
+  .run { font-style: italic; }
+  .span { column-span: all; margin: 8pt 0 10pt 0; break-inside: avoid; }
+  thead { display: table-header-group; } tr { break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; font-size: 8pt; line-height: 1.15; }
+  caption { caption-side: top; font-size: 8pt; text-align: center; margin-bottom: 4pt; }
+  caption .tn { display: block; }
+  caption .tt { font-variant: small-caps; }
+  thead th { font-weight: bold; text-align: left; border-top: 1.3pt solid #000; border-bottom: .6pt solid #000; padding: 2pt 4pt; }
+  tbody td { vertical-align: top; padding: 2pt 4pt; text-align: left; }
+  tbody tr:last-child td { border-bottom: 1.3pt solid #000; }
+  .eq { display: flex; align-items: center; margin: 5pt 0; text-indent: 0; }
+  .eq math { flex: 1; font-size: 10.5pt; }
+  .eq .no { width: 2.2em; text-align: right; }
+  math { font-family: "Cambria Math", "Times New Roman", serif; }
+  .refs { font-size: 8pt; line-height: 1.17; text-align: left; }
+  .refs ol { list-style: none; padding: 0; margin: 0; counter-reset: r; }
+  .refs li { counter-increment: r; position: relative; padding-left: 2.6em; margin-bottom: 1.5pt; break-inside: avoid; }
+  .refs li::before { content: "[" counter(r) "]"; position: absolute; left: 0; width: 2.2em; text-align: left; }
+  .fig { break-before: page; text-align: center; }
+  .fig img { width: 100%; max-height: 8.3in; object-fit: contain; }
+  .fig .cap { font-size: 8pt; text-align: justify; margin-top: 6pt; }
+  .note { font-size: 8pt; }
+  sub, sup { line-height: 0; }

@@ -1,0 +1,7 @@
+GRACE TWSA trend over KP (JPL mascon RL06.3 CRI) — TWSA, not yet GWSA
+period: 2002-04-17 .. 2026-09-16  (n=261 observed months; gaps not interpolated)
+mascon cells averaged over KP: 38 (native ~3deg; KP-scale report only)
+mean uncertainty (area-wtd mascon): +/- 25.4 mm
+Sen's slope: -9.74 mm/yr
+modified MK (Hamed-Rao): slope=-9.74 mm/yr, p=1.26e-02, trend=decreasing
+Pettitt change point: index 191 ~ 2020-12-16, p=0.000

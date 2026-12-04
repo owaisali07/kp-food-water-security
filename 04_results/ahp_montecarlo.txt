@@ -1,0 +1,18 @@
+MONTE-CARLO AHP (perturb +/-1 Saaty step per judgement; keep CR<0.10)
+consistent draws kept: 2000
+GWPI median CV across pixels: 1.6%
+GWPZ-class stability (pixels keeping baseline class): 84.7%
+
+factor weight mean +/- sd (baseline):
+  rainfall          : 0.115 +/- 0.012  (base 0.118)
+  ndvi              : 0.034 +/- 0.004  (base 0.033)
+  elevation         : 0.044 +/- 0.005  (base 0.042)
+  slope             : 0.082 +/- 0.010  (base 0.081)
+  twi               : 0.061 +/- 0.008  (base 0.058)
+  drainage_density  : 0.094 +/- 0.011  (base 0.094)
+  distance_to_rivers: 0.052 +/- 0.006  (base 0.050)
+  soil_permeability : 0.078 +/- 0.010  (base 0.076)
+  lineament_density : 0.099 +/- 0.011  (base 0.099)
+  lithology         : 0.146 +/- 0.013  (base 0.153)
+  lulc              : 0.070 +/- 0.009  (base 0.068)
+  geomorphology     : 0.125 +/- 0.013  (base 0.129)

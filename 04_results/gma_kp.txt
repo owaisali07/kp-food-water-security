@@ -1,0 +1,21 @@
+GLACIER MASS ANOMALY (GMA) over KP — Hugonnet et al. 2021, RGI v7.0
+KP glaciers: 3723 ; summed glacier area (2000-2020 ref): 2,324.8 km2
+KP land area for storage-equivalent: 100,916 km2
+
+period                 dMdt(Gt/yr)  err    dhdt(m/yr)  ->  GMA trend over KP (mm/yr w.e.)
+2000-01-01_2005-01-01      -0.053   0.091        nan   ->   -0.522 +/- 0.901
+2005-01-01_2010-01-01      -0.188   0.089        nan   ->   -1.862 +/- 0.885
+2010-01-01_2015-01-01      -0.334   0.088        nan   ->   -3.314 +/- 0.874
+2015-01-01_2020-01-01      -0.559   0.085        nan   ->   -5.539 +/- 0.839
+2000-01-01_2020-01-01      -0.283   0.025        nan   ->   -2.809 +/- 0.245
+
+INTERPRETATION (eq 8: GWSA = TWSA - SMSA - SWEA - CWSA - GMA - RSA):
+ GLDAS/ERA5 land models do NOT include glaciers, so glacier mass loss stays in the
+ TWSA residual unless removed via GMA. GMA trend is NEGATIVE (ice loss).
+ GMA(2015-2020, carried to 2025) = -5.54 +/- 0.84 mm/yr
+ GMA(2000-2020)                  = -2.81 +/- 0.25 mm/yr
+
+ GWSA_glacier-corrected_trend = GWSA_raw_trend - GMA_trend
+ (subtracting a negative GMA makes the groundwater trend less negative; H4).
+ NOTE: KP-average GRACE blends northern glacier loss with southern-basin pumping;
+ this correction is essential and its magnitude is reported honestly for H4.

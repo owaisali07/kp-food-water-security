@@ -1,0 +1,7 @@
+H6 — concentration of water-security exposure in depletion hot spots (Gi* z>=1.96)
+hotspot area share of KP: 22.7%
+POPULATION  CR = 1.93  95% CI [1.77,2.12]  -> H6 SUPPORTED
+CROPLAND    CR = 2.36  95% CI [2.24,2.49]  -> H6 SUPPORTED
+CR>1 means exposure is over-concentrated in depletion hot spots relative to their area.
+E_DW uses g_d=1 (per-district GW-dependence not open; upper bound, dev-logged); CR is
+ratio-based so insensitive to a uniform g_d. Depletion field INDICATIVE (dev D3).

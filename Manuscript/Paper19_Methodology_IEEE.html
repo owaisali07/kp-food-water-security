@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paper 19 – Methodology and Data (IEEE draft)</title>
+<link rel="stylesheet" href="ieee.css">
+</head>
+<body>
+
+<div class="title">Unraveling the Groundwater Crisis in Northwestern Pakistan: High-Resolution Potential Zonation and Rapid Depletion Trajectories Across Peshawar Valley and Khyber Pakhtunkhwa</div>
+<div class="subtitle">Methodology and Data — Draft Manuscript Section</div>
+<div class="author">[Author Name]<br><span class="aff">[Department, Institution, City, Country]</span><br><span class="em">[email address]</span></div>
+
+<div class="cols">
+
+<h2>I. Related Work</h2>
+<p>Groundwater is being depleted in many of the world’s major aquifers, and the losses are now visible from space [1], [2] and in
+in-situ well records [3]. Pakistan is among the largest groundwater users. Tubewell development has outpaced regulation [4], water tables
+in the Indus plains have fallen [5], and abstraction across the irrigated Indus basin has been quantified from remote sensing [6].
+Satellite gravimetry from the Gravity Recovery and Climate Experiment (GRACE) has been combined with physical models to manage Indus
+groundwater [7], and GRACE and GRACE Follow-On (GRACE-FO) data show declining storage in the Indus basin [8]. Downscaled GRACE coupled with
+a hydrological model improved storage estimates for the irrigated Indus basin [9], following the approach that first revealed
+groundwater depletion in north-western India [10].</p>
+<p>Groundwater potential zone (GWPZ) mapping uses remote sensing and geographic information systems (GIS) to rank where aquifers are
+likely to be productive [11]. Multi-criteria decision methods weight thematic layers by expert judgement [12]. Comparisons show that the
+analytical hierarchy process (AHP), frequency ratio (FR) and certainty factor models can disagree [13], [14], and machine-learning models
+such as boosted regression trees and random forests (RF) often outperform knowledge-driven weights when well data are available [15],
+[16].</p>
+<p>In Khyber Pakhtunkhwa (KP), GWPZ studies have so far covered single districts or basins: Swat with the multi-influence-factor method
+[17], part of the Peshawar basin with hydrogeophysical surveys [18] and Dera Ismail Khan with AHP [19]. Urban growth has been linked to
+aquifer depletion in Mardan [20], and AHP and FR have been compared in an agro-urban region of Pakistan [21]. The only
+province-wide product is a 10 m GWPZ map of KP released in 2024 by the GIS Laboratory of the Directorate General Soil and Water
+Conservation and the International Water Management Institute (IWMI) [22]. It combines seven layers (rainfall, land cover, slope,
+drainage density, geology, soil texture and lineament density) by AHP and reports an AUC of 0.70 against 300 depth-to-water-table points.
+Three gaps remain. First, this map is knowledge-driven, uses seven layers and has not been compared with data-driven models or
+validated against well yields, and no other study covers all of KP, from the glaciated north to the southern alluvial basins. Second,
+the GRACE studies above work at the scale of the Indus basin and its irrigated plains, and none resolves KP or removes the glacier and
+reservoir signals that contaminate storage anomalies in the north. Third, potential and depletion are studied separately, so the places
+where high potential coincides with rapid decline, which matter most for managed aquifer recharge (MAR) and abstraction control, are not
+identified. This study addresses these gaps with four questions: (RQ1) where is groundwater potential highest across KP and the Peshawar
+Basin; (RQ2) how fast is groundwater storage declining, and where; (RQ3) do high-potential alluvial basins also show the steepest
+declines; and (RQ4) where should MAR and abstraction zoning be targeted?</p>
+
+<h2>II. Study Area and Data</h2>
+<h3>A. Study Area</h3>
+<p>KP lies between about 31° and 37°N and 69° and 74°E, including the districts merged into the province in 2018. It spans the
+glaciated Hindu Kush and Karakoram ranges of Chitral, Swat, Dir and Kohistan; the intermontane Peshawar Basin, filled with Quaternary
+alluvium of the Kabul and Swat rivers; and the southern basins of Kohat, Bannu and Dera Ismail Khan on the right bank of the Indus.
+Rainfall comes from the summer monsoon in the east and from western disturbances in winter and spring, and snow and glacier melt sustain
+river baseflow from the north. The Peshawar Basin (Peshawar, Charsadda, Nowshera, Mardan and Swabi districts) is analysed in more detail
+because it combines rapid urban growth with intensive tubewell irrigation, and because open tubewell measurements exist for Peshawar
+district [23].</p>
+
+<h3>B. Datasets</h3>
+<p>Table I lists the datasets. Terrain derivatives come from the Copernicus 30 m digital elevation model (DEM) [24]. Sentinel-2
+imagery [25] provides the normalised difference vegetation index (NDVI) and enhances lineaments. Land use and land cover come from ESA
+WorldCover [26] and its 2016–2025 dynamics from Dynamic World [27]. Soil texture comes from SoilGrids 2.0 [28]. Lithology is taken from
+the Geological Survey of Pakistan (GSP) maps, with the global lithological map GLiM [29] as a fallback and GLHYMPS permeability and
+porosity [30] as priors for hydraulic properties. Rainfall comes from CHIRPS [31] and GPM IMERG [32], soil moisture and snow from
+ERA5-Land [33], and flow directions from MERIT Hydro [34].</p>
+<p>Terrestrial water storage anomalies (TWSA) come from GRACE [35] and GRACE-FO [36], using the mascon solutions of the Jet Propulsion
+Laboratory (JPL) [37] and the Center for Space Research (CSR) [38]. Soil moisture, snow and canopy water are taken from the Global Land
+Data Assimilation System (GLDAS) [39]. Glacier mass change in the north comes from the global glacier elevation-change dataset [40], and
+reservoir storage is estimated from surface-water extent [41] and altimetric water levels [42].</p>
+<p>Two open datasets on Zenodo are used directly. The 10 m KP GWPZ map [22] (four classes: poor, moderate, high, very high;
+CC BY 4.0) is the benchmark against which the new potential map is compared. A survey of 105 public water-supply tubewells in Peshawar
+district (June–August 2012) [23] gives coordinates, depth to the water table and discharge for each tubewell (CC BY 4.0), and serves
+as an independent validation set for the Peshawar Basin. Both were downloaded on 1 December 2026 and their checksums match the
+repository records. Further borewell yields, specific-capacity tests
+and observation-well water tables are not openly archived. They must be requested from the KP Irrigation Department, the Public Health
+Engineering Department (PHED), the Pakistan Council of Research in Water Resources (PCRWR) and the Water and Power Development
+Authority (WAPDA). Table II shows which datasets are already available from the authors’ earlier projects and which must be downloaded
+or requested.</p>
+</div><div class="span"><table><caption><span class="tn">TABLE I</span><span class="tt">Datasets Used in This Study</span></caption><thead><tr><th style="width:16%">Dataset</th><th style="width:25%">Variables</th><th style="width:14%">Resolution</th><th style="width:11%">Period</th><th style="width:19%">Licence; access</th><th style="width:15%">Source</th></tr></thead><tbody><tr><td>Copernicus DEM GLO-30</td><td>Elevation, slope, curvature, TWI, drainage, lineaments, landforms</td><td>30 m</td><td>Static</td><td>Free licence; OpenTopography/AWS</td><td>ESA [24]</td></tr><tr><td>Sentinel-2 L2A</td><td>NDVI; lineament enhancement; Peshawar Basin land use</td><td>10–20 m; 5 days</td><td>2017–2025</td><td>Copernicus free and open</td><td>ESA [25]</td></tr><tr><td>ESA WorldCover; Dynamic World</td><td>Land use/land cover; annual LULC dynamics</td><td>10 m</td><td>2020–2021; 2016–2025</td><td>CC BY 4.0</td><td>[26]; [27]</td></tr><tr><td>SoilGrids 2.0</td><td>Sand, silt, clay, bulk density (0–200 cm)</td><td>250 m</td><td>Static</td><td>CC BY 4.0; ISRIC</td><td>[28]</td></tr><tr><td>GSP geological maps; GLiM; GLHYMPS</td><td>Lithology, structure; permeability, porosity</td><td>1:250 000; ~1:3.75 M</td><td>Static</td><td>GSP terms; CC BY</td><td>GSP; [29]; [30]</td></tr><tr><td>CHIRPS v2.0; GPM IMERG V07</td><td>Precipitation</td><td>0.05°; 0.1°</td><td>1991–2025; 2003–2025</td><td>CC BY 4.0; NASA open data</td><td>[31]; [32]</td></tr><tr><td>ERA5-Land</td><td>Soil moisture (4 layers), snow water equivalent</td><td>0.1°; monthly</td><td>2002–2025</td><td>CC BY 4.0; Copernicus CDS</td><td>ECMWF [33]</td></tr><tr><td>MERIT Hydro</td><td>Flow direction, upstream area, river network</td><td>3 arc-sec</td><td>Static</td><td>CC BY-NC 4.0 or ODbL</td><td>[34]</td></tr><tr><td>GRACE / GRACE-FO mascons (JPL RL06.3, CSR RL06.3)</td><td>TWSA</td><td>0.5° / 0.25° grid (~300 km effective); monthly</td><td>2002–2025</td><td>NASA open data; PO.DAAC, UT CSR</td><td>[35]–[38]</td></tr><tr><td>GLDAS-2.1 Noah; GLDAS-2.2 CLSM</td><td>Soil moisture, SWE, canopy water</td><td>0.25°; monthly</td><td>2002–2025</td><td>NASA open data; GES DISC</td><td>[39]</td></tr><tr><td>Glacier elevation change</td><td>Glacier mass change (northern KP)</td><td>100 m; 5-year means</td><td>2000–2019</td><td>CC BY 4.0</td><td>[40]</td></tr><tr><td>JRC Global Surface Water; DAHITI</td><td>Reservoir area and level (Tarbela, Warsak)</td><td>30 m; virtual stations</td><td>2002–2025</td><td>Free; free registration</td><td>[41]; [42]</td></tr><tr><td>KP Groundwater Potential Zones 2024 (Zenodo)</td><td>GWPZ class (poor, moderate, high, very high); AHP of 7 layers</td><td>10 m (UTM 43N, WGS 72BE)</td><td>2024</td><td>CC BY 4.0; Zenodo</td><td>Soil & Water Conservation KP, IWMI [22]</td></tr><tr><td>Peshawar tubewell survey (Zenodo)</td><td>Depth to water table, discharge, water quality at 105 tubewells</td><td>Point</td><td>Jun–Aug 2012</td><td>CC BY 4.0; Zenodo</td><td>[23]</td></tr><tr><td>Borewell inventory; observation wells</td><td>Yield, specific capacity; depth to water table</td><td>Point</td><td>2003–2025</td><td>Agency terms (on request)</td><td>KP Irrigation, PHED, PCRWR, WAPDA</td></tr></tbody></table></div><div class="span"><table><caption><span class="tn">TABLE II</span><span class="tt">Data Status and Freely Available Alternatives</span></caption><thead><tr><th style="width:20%">Dataset</th><th style="width:28%">Status (1 Dec. 2026)</th><th style="width:24%">Free alternative or fallback</th><th style="width:28%">Consequence if unavailable</th></tr></thead><tbody><tr><td>Copernicus DEM</td><td>Northern KP tiles on disk (33.95–37.3°N); southern tiles to download</td><td>SRTM 1 arc-sec</td><td>None (download is free)</td></tr><tr><td>SoilGrids; CHIRPS</td><td>Partial (northern extent) on disk; whole KP to download</td><td>HWSD v2; IMERG</td><td>None (download is free)</td></tr><tr><td>GSP geological maps</td><td>Not on disk; purchase or request</td><td>GLiM [29]; Macrostrat (northern KP, on disk)</td><td>Coarser lithology factor; stated as limitation</td></tr><tr><td>GRACE, GLDAS, ERA5-Land monthly</td><td>To download (free Earthdata / CDS login)</td><td>Two mascon solutions and two land models act as mutual checks</td><td>None</td></tr><tr><td>Glacier elevation change</td><td>RGI 7.0 outlines on disk; elevation change to download</td><td>Regional mass-balance rates [40]</td><td>Northern KP storage trend reported with and without correction</td></tr><tr><td>KP GWPZ 10 m map; Peshawar tubewells</td><td>Downloaded from Zenodo (checksums verified)</td><td>—</td><td>—</td></tr><tr><td>Borewell yield and specific capacity (all KP)</td><td>Not available; request from PHED, KP Irrigation, PCRWR</td><td>Peshawar tubewells [23]; validation points of [22] (request from authors)</td><td>FR and ML trained only where wells exist; elsewhere AHP compared with [22]</td></tr><tr><td>Observation-well water tables</td><td>Not available; request from KP Irrigation and WAPDA</td><td>GRACE-based storage only</td><td>Depletion validated only at basin scale; Peshawar deep-dive limited</td></tr></tbody></table></div><div class="cols">
+<h2>III. Methodology</h2>
+<h3>A. Framework</h3>
+<p>Fig. 1 summarises the workflow. Part A prepares twelve conditioning factors. Part B maps groundwater potential with knowledge-driven
+and data-driven models, combines them and benchmarks the result against the published 10 m KP map [22]. Part C estimates groundwater storage change from GRACE and from wells and derives depletion
+trends. Part D overlays potential and depletion to identify MAR priority areas and abstraction-control zones. All layers are projected to
+UTM zone 42N and resampled to 30 m for KP and 10–30 m for the Peshawar Basin.</p>
+
+<h3>B. Part A: Conditioning Factors</h3>
+<p>Table III lists the twelve factors. Slope, elevation and curvature are computed from the DEM [24]. The topographic wetness index (TWI)
+[43] describes the tendency of terrain to accumulate water,</p>
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">W</mi><mi mathvariant="normal">I</mi></mrow><mo>&#x0003D;</mo><mi>ln</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mi>tan</mi><mi>&#x003B2;</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math><span class="no">(1)</span></div>
+<p class="noind">where <i>a</i> is the specific upstream area from MERIT Hydro [34] and <i>β</i> the local slope. Lineaments are extracted
+automatically from DEM hillshades illuminated from four azimuths and from Sentinel-2 [25] band ratios, and edited against GSP fault maps.
+Lineament and drainage densities are computed in a moving window of area <i>A</i>,</p>
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>D</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>A</mi></mrow></mfrac><munder><mo>&#x02211;</mo><mrow><mi>k</mi></mrow></munder><msub><mi>L</mi><mi>k</mi></msub></mrow></math><span class="no">(2)</span></div>
+<p class="noind">where <i>L<sub>k</sub></i> are the lengths of lineaments or stream segments inside the window. Soil permeability classes come from
+SoilGrids texture [28], rainfall from the 1991–2025 CHIRPS mean [31] and land use from WorldCover [26]. Factors with a variance inflation
+factor above 5 are merged or removed.</p>
+</div><div class="span"><table><caption><span class="tn">TABLE III</span><span class="tt">Conditioning Factors and Their Derivation</span></caption><thead><tr><th style="width:17%">Factor</th><th style="width:20%">Source</th><th style="width:35%">Derivation</th><th style="width:28%">Expected effect on potential</th></tr></thead><tbody><tr><td>Lithology</td><td>GSP maps; GLiM [29]</td><td>Reclassified by aquifer type; GLHYMPS [30] permeability as prior</td><td>Highest in unconsolidated alluvium</td></tr><tr><td>Geomorphology</td><td>DEM [24]; GSP</td><td>Landform classes (alluvial plain, piedmont fan, terrace, hill, mountain)</td><td>Highest in plains and fans</td></tr><tr><td>Lineament density</td><td>DEM hillshades; Sentinel-2 [25]</td><td>Automatic extraction, edited; density (2)</td><td>Higher density, higher secondary porosity</td></tr><tr><td>Slope</td><td>DEM</td><td>Degrees</td><td>Gentle slopes favour infiltration</td></tr><tr><td>Drainage density</td><td>MERIT Hydro [34]</td><td>Stream network; density (2)</td><td>Lower density, more infiltration</td></tr><tr><td>Soil permeability</td><td>SoilGrids [28]</td><td>Texture classes to permeability classes</td><td>Sandy soils favour recharge</td></tr><tr><td>Land use/land cover</td><td>WorldCover [26]; Dynamic World [27]</td><td>Classes; change 2016–2025</td><td>Irrigated cropland and vegetation favour recharge; built-up reduces it</td></tr><tr><td>Rainfall</td><td>CHIRPS [31]</td><td>Mean annual 1991–2025</td><td>More rain, more recharge</td></tr><tr><td>Elevation</td><td>DEM</td><td>Metres above sea level</td><td>Lower valleys receive lateral inflow</td></tr><tr><td>TWI</td><td>DEM; MERIT Hydro</td><td>Equation (1)</td><td>Higher TWI, wetter terrain</td></tr><tr><td>Distance to rivers</td><td>MERIT Hydro</td><td>Euclidean distance</td><td>Closer to rivers, more induced recharge</td></tr><tr><td>NDVI</td><td>Sentinel-2</td><td>Dry-season median 2017–2025</td><td>Persistent green cover indicates shallow water</td></tr></tbody></table></div><div class="cols">
+<h3>C. Part B: Groundwater Potential Models</h3>
+<p><i>1) AHP:</i> Factor weights are derived from a pairwise comparison matrix <b>A</b> on Saaty’s 1–9 scale [44]. The weight vector
+<b>w</b> is the principal eigenvector, and the judgements are accepted when the consistency ratio is below 0.10:</p>
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x1D400;</mi><mi>&#x1D430;</mi><mo>&#x0003D;</mo><msub><mi>&#x003BB;</mi><mrow><mo>max</mo></mrow></msub><mi>&#x1D430;</mi><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">I</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>&#x003BB;</mi><mrow><mo>max</mo></mrow></msub><mo>&#x02212;</mo><mi>n</mi></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">I</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">I</mi></mrow></mrow></mfrac></mrow></math><span class="no">(3)</span></div>
+<p class="noind">where <i>n</i> = 12 and RI is the random consistency index. Each factor class receives a rating <i>r<sub>ij</sub></i> from 1 to 5,
+and the groundwater potential index of cell <i>i</i> is</p>
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">W</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">I</mi></mrow><mi>i</mi></msub><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mn>12</mn></mrow></munderover><msub><mi>w</mi><mi>j</mi></msub><mspace width="0.167em" /><msub><mi>r</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math><span class="no">(4)</span></div>
+
+<p><i>2) Frequency ratio:</i> Wells are labelled productive when their specific capacity exceeds the median of their district and
+non-productive otherwise; 70% are used for training and 30% for testing. For class <i>k</i> of factor <i>j</i> [45],</p>
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>N</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo>&#x0002F;</mo><mi>N</mi></mrow><mrow><msub><mi>A</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo>&#x0002F;</mo><mi>A</mi></mrow></mfrac></mrow></math><span class="no">(5)</span></div>
+<p class="noind">where <i>N<sub>jk</sub></i> is the number of productive wells and <i>A<sub>jk</sub></i> the area of the class, and <i>N</i> and
+<i>A</i> are the totals. The FR index is the sum of the class ratios of a cell over all factors.</p>
+
+<p><i>3) Machine learning and ensemble:</i> RF [46] and extreme gradient boosting (XGBoost) [47] classify productive and non-productive
+wells from the twelve factors. Hyperparameters are tuned by spatial block cross-validation with 25 km blocks [48], which avoids the
+optimism of random splits when wells cluster. Performance is measured by the area under the receiver operating characteristic curve
+(AUC) [49]. The final potential map is the AUC-weighted mean of the normalised AHP, FR, RF and XGBoost outputs,</p>
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>P</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mrow><mi>m</mi></mrow></msub><msub><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mi>m</mi></msub><mspace width="0.167em" /><msub><mi>P</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>m</mi></mrow></msub></mrow><mrow><msub><mo>&#x02211;</mo><mrow><mi>m</mi></mrow></msub><msub><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mi>m</mi></msub></mrow></mfrac></mrow></math><span class="no">(6)</span></div>
+<p class="noind">classified into five GWPZ classes (very low to very high) at quantiles. Permutation importance shows which factors drive the
+data-driven models. If well data cannot be obtained, only the AHP map is produced and it is reported without AUC validation.</p>
+
+<p><i>4) Benchmark against the existing 10 m map:</i> The KP GWPZ map [22] is reprojected from WGS 72BE / UTM 43N to the
+analysis grid by nearest-neighbour resampling, with the datum shift applied explicitly. To compare like with like, the new ensemble
+map is reclassified into four classes with the same area shares as the benchmark. Agreement is measured with the confusion matrix and
+Cohen’s kappa [50],</p>
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003BA;</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>p</mi><mi>o</mi></msub><mo>&#x02212;</mo><msub><mi>p</mi><mi>e</mi></msub></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>p</mi><mi>e</mi></msub></mrow></mfrac></mrow></math><span class="no">(7)</span></div>
+<p class="noind">where <i>p<sub>o</sub></i> is the observed and <i>p<sub>e</sub></i> the chance agreement, computed for KP, for each district and
+for each physiographic zone. Both maps are then scored on the same independent wells, including the 105 Peshawar tubewells
+[23], where discharge above the district median defines a productive well. This shows whether the extra factors and the
+data-driven models improve on the published AHP map and where the two disagree.</p>
+
+<h3>D. Part C: Depletion Trajectories</h3>
+<p><i>1) GRACE groundwater storage:</i> Groundwater storage anomalies (GWSA) are obtained by subtracting the other storage terms from
+TWSA:</p>
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">W</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">A</mi></mrow><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">W</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">A</mi></mrow><mo>&#x02212;</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">A</mi></mrow><mo>&#x02212;</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">W</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">A</mi></mrow></mrow></math><span class="no"></span></div>
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mspace width="2em" /><mspace width="2em" /><mo>&#x02212;</mo><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">W</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">A</mi></mrow><mo>&#x02212;</mo><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi></mrow><mo>&#x02212;</mo><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">A</mi></mrow></mrow></math><span class="no">(8)</span></div>
+<p class="noind">where SMSA, SWEA and CWSA are the soil-moisture, snow and canopy anomalies from GLDAS [39] (ERA5-Land [33] as a check), GMA is
+glacier mass change from the glacier elevation-change dataset [40] and RSA is the storage anomaly of Tarbela and Warsak reservoirs
+(surface area [41] × level change [42]). Removing GMA matters because glacier loss in the north would otherwise appear as groundwater
+depletion. The two mascon solutions [37], [38] and two land models form a four-member ensemble, and the spread of the four members is the
+GWSA uncertainty, following the evaluation of mascon products in [51]. Monthly gaps, including the 2017–2018 gap between GRACE and
+GRACE-FO, are not interpolated for trend estimation.</p>
+<p><i>2) Well-based storage:</i> Water-table changes Δ<i>h</i> at observation wells are converted to storage change with the specific yield
+<i>S<sub>y</sub></i> of the screened lithology [52],</p>
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mi>S</mi><mo>&#x0003D;</mo><msub><mi>S</mi><mi>y</mi></msub><mspace width="0.167em" /><mi>&#x00394;</mi><mi>h</mi></mrow></math><span class="no">(9)</span></div>
+<p class="noind">with <i>S<sub>y</sub></i> sampled from lithology-specific ranges so that its uncertainty propagates into the storage estimate.</p>
+<p><i>3) Trends and change points:</i> Series are deseasonalised by harmonic regression. Monotonic trends are tested with the Mann–Kendall
+statistic [53],</p>
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>S</mi><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></munderover><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mi>i</mi><mo>&#x0002B;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">n</mi></mrow><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mi>x</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo><mspace width="2em" /><mi>&#x003B2;</mi><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mi>x</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>x</mi><mi>i</mi></msub></mrow><mrow><mi>j</mi><mo>&#x02212;</mo><mi>i</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math><span class="no">(10)</span></div>
+<p class="noind">where <i>β</i> is Sen’s slope [54], reported as the depletion velocity in mm yr<sup>−1</sup> of water equivalent (GRACE) or m
+yr<sup>−1</sup> of head (wells). Serial correlation is handled with the modified Mann–Kendall test [55], and the Pettitt test [56] locates
+changes in the rate of decline.</p>
+<p><i>4) Downscaling:</i> Because GRACE resolves only about 300 km, GWSA is downscaled to 0.05° with an RF model trained on rainfall,
+evapotranspiration, soil moisture, land use and the GWPZ factors [57]. The downscaled field is checked against well-based storage and is
+interpreted only where it agrees in sign with the wells.</p>
+
+<h3>E. Part D: Integration and Decision Support</h3>
+<p>Potential (five classes merged to low, medium, high) and depletion velocity (tertiles) are combined into nine bivariate classes. Hot
+spots of decline are identified with the Getis–Ord <i>G<sub>i</sub></i>* statistic [58]. Cells with high potential, significant
+decline, gentle slope, permeable soil and nearby seasonal runoff are classed as MAR priority areas [59]. Cells with low potential and
+rapid decline are classed as abstraction-control zones. Results are summarised by district and, for the Peshawar Basin, by union council,
+so that they can be used by the KP Irrigation Department and PHED.</p>
+</div><div class="span"><table><caption><span class="tn">TABLE IV</span><span class="tt">Hypotheses and How They Are Tested</span></caption><thead><tr><th style="width:34%">Hypothesis</th><th style="width:36%">Test</th><th style="width:30%">Supported if</th></tr></thead><tbody><tr><td>H1: alluvial basins (Peshawar, Bannu, D. I. Khan) have the highest groundwater potential</td><td>Share of each basin in the high and very high GWPZ classes</td><td>Share in these basins exceeds the KP average</td></tr><tr><td>H2: the same basins show the steepest declines (potential–depletion paradox)</td><td>Spearman correlation of potential with depletion velocity; bivariate classes</td><td>Significant positive association between high potential and fast decline</td></tr><tr><td>H3: data-driven models outperform AHP</td><td>AUC on spatially held-out wells</td><td>Ensemble AUC exceeds AHP AUC beyond the bootstrap interval</td></tr><tr><td>H4: glacier and reservoir correction changes the GRACE trend in northern KP</td><td>GWSA trend with and without GMA and RSA</td><td>Trend changes in magnitude beyond the ensemble spread or changes sign</td></tr><tr><td>H5: the new ensemble improves on the published 10 m AHP map [22]</td><td>AUC of both maps on the same independent wells (incl. Peshawar tubewells [23]); Cohen’s κ</td><td>Ensemble AUC exceeds benchmark AUC beyond the bootstrap interval</td></tr></tbody></table></div><div class="cols">
+<h2>IV. Validation and Uncertainty</h2>
+<p>Potential maps are validated on the 30% test wells and on spatial blocks never used in training, with AUC, sensitivity and
+specificity; the AHP, FR, RF, XGBoost and ensemble maps and the published 10 m map [22] are compared on the same test sets,
+and the 105 Peshawar tubewells [23] are kept out of all training. GRACE-based GWSA is compared with
+well-based storage averaged over the Peshawar Basin and other basins with wells (correlation of anomalies and agreement of trends).
+Uncertainty is propagated through four sources: the spread of the GRACE–land-model ensemble, the range of <i>S<sub>y</sub></i>, AHP
+judgements (Monte Carlo perturbation of the pairwise matrix, keeping CR &lt; 0.10) and the choice of factors (leave-one-factor-out
+maps). Table IV lists the hypotheses and their tests. Target accuracies stated in the abstract (AUC &gt; 0.85; head declines of
+0.5–1.2 m yr<sup>−1</sup> in urban-agricultural corridors) are hypotheses to be tested, not results.</p>
+<h2>References</h2>
+<div class="refs"><ol>
+<li>J. S. Famiglietti, “The global groundwater crisis,” <i>Nature Climate Change</i>, vol. 4, no. 11, pp. 945–948, 2014, doi: 10.1038/nclimate2425.</li>
+<li>M. Rodell <i>et al.</i>, “Emerging trends in global freshwater availability,” <i>Nature</i>, vol. 557, no. 7707, pp. 651–659, 2018, doi: 10.1038/s41586-018-0123-1.</li>
+<li>S. Jasechko <i>et al.</i>, “Rapid groundwater decline and some cases of recovery in aquifers globally,” <i>Nature</i>, vol. 625, no. 7996, pp. 715–721, 2024, doi: 10.1038/s41586-023-06879-8.</li>
+<li>A. S. Qureshi, “Groundwater Governance in Pakistan: From Colossal Development to Neglected Management,” <i>Water</i>, vol. 12, no. 11, Art. no. 3017, 2020, doi: 10.3390/w12113017.</li>
+<li>M. A. Watto and A. W. Mugera, “Groundwater depletion in the Indus Plains of Pakistan: imperatives, repercussions and management issues,” <i>International Journal of River Basin Management</i>, vol. 14, no. 4, pp. 447–458, 2016, doi: 10.1080/15715124.2016.1204154.</li>
+<li>M. J. M. Cheema, W. W. Immerzeel, and W. G. M. Bastiaanssen, “Spatial Quantification of Groundwater Abstraction in the Irrigated Indus Basin,” <i>Groundwater</i>, vol. 52, no. 1, pp. 25–36, 2014, doi: 10.1111/gwat.12027.</li>
+<li>N. Iqbal, F. Hossain, H. Lee, and G. Akhter, “Integrated groundwater resource management in Indus Basin using satellite gravimetry and physical modeling tools,” <i>Environmental Monitoring and Assessment</i>, vol. 189, no. 3, Art. no. 128, 2017, doi: 10.1007/s10661-017-5846-1.</li>
+<li>J. K. Dharpure, I. M. Howat, and S. Kaushik, “Declining Groundwater Storage in the Indus Basin Revealed Using GRACE and GRACE‐FO Data,” <i>Water Resources Research</i>, vol. 61, no. 2, Art. no. e2024WR038279, 2025, doi: 10.1029/2024wr038279.</li>
+<li>A. Arshad, A. Mirchi, M. Samimi, and B. Ahmad, “Combining downscaled-GRACE data with SWAT to improve the estimation of groundwater storage and depletion variations in the Irrigated Indus Basin (IIB),” <i>Science of The Total Environment</i>, vol. 838, Art. no. 156044, 2022, doi: 10.1016/j.scitotenv.2022.156044.</li>
+<li>M. Rodell, I. Velicogna, and J. S. Famiglietti, “Satellite-based estimates of groundwater depletion in India,” <i>Nature</i>, vol. 460, no. 7258, pp. 999–1002, 2009, doi: 10.1038/nature08238.</li>
+<li>S. Díaz-Alcaide and P. Martínez-Santos, “Review: Advances in groundwater potential mapping,” <i>Hydrogeology Journal</i>, vol. 27, no. 7, pp. 2307–2324, 2019, doi: 10.1007/s10040-019-02001-3.</li>
+<li>D. Machiwal, M. K. Jha, and B. C. Mal, “Assessment of Groundwater Potential in a Semi-Arid Region of India Using Remote Sensing, GIS and MCDM Techniques,” <i>Water Resources Management</i>, vol. 25, no. 5, pp. 1359–1386, 2011, doi: 10.1007/s11269-010-9749-y.</li>
+<li>Y. Razandi, H. R. Pourghasemi, N. S. Neisani, and O. Rahmati, “Application of analytical hierarchy process, frequency ratio, and certainty factor models for groundwater potential mapping using GIS,” <i>Earth Science Informatics</i>, vol. 8, no. 4, pp. 867–883, 2015, doi: 10.1007/s12145-015-0220-8.</li>
+<li>S. Das, “Comparison among influencing factor, frequency ratio, and analytical hierarchy process techniques for groundwater potential zonation in Vaitarna basin, Maharashtra, India,” <i>Groundwater for Sustainable Development</i>, vol. 8, pp. 617–629, 2019, doi: 10.1016/j.gsd.2019.03.003.</li>
+<li>S. A. Naghibi, H. R. Pourghasemi, and B. Dixon, “GIS-based groundwater potential mapping using boosted regression tree, classification and regression tree, and random forest machine learning models in Iran,” <i>Environmental Monitoring and Assessment</i>, vol. 188, no. 1, Art. no. 44, 2016, doi: 10.1007/s10661-015-5049-6.</li>
+<li>O. Rahmati, H. R. Pourghasemi, and A. M. Melesse, “Application of GIS-based data driven random forest and maximum entropy models for groundwater potential mapping: A case study at Mehran Region, Iran,” <i>CATENA</i>, vol. 137, pp. 360–372, 2016, doi: 10.1016/j.catena.2015.10.010.</li>
+<li>M. J. Nasir, S. Khan, H. Zahid, and A. Khan, “Delineation of groundwater potential zones using GIS and multi influence factor (MIF) techniques: a study of district Swat, Khyber Pakhtunkhwa, Pakistan,” <i>Environmental Earth Sciences</i>, vol. 77, no. 10, Art. no. 367, 2018, doi: 10.1007/s12665-018-7522-3.</li>
+<li>S. Muhammad and P. Khalid, “Hydrogeophysical investigations for assessing the groundwater potential in part of the Peshawar basin, Pakistan,” <i>Environmental Earth Sciences</i>, vol. 76, no. 14, Art. no. 494, 2017, doi: 10.1007/s12665-017-6833-0.</li>
+<li>A. Tabassum, A. Sajjad, G. H. Sajid, M. Ahmad, M. Iqbal, and A. H. A. Khan, “Assessing Recharge Zones for Groundwater Potential in Dera Ismail Khan (Pakistan): A GIS-Based Analytical Hierarchy Process Approach,” <i>Water</i>, vol. 17, no. 11, Art. no. 1586, 2025, doi: 10.3390/w17111586.</li>
+<li>P. Yar, “Urban development and its impact on the depletion of groundwater aquifers in Mardan City, Pakistan,” <i>Groundwater for Sustainable Development</i>, vol. 11, Art. no. 100426, 2020, doi: 10.1016/j.gsd.2020.100426.</li>
+<li>A. Arshad, Z. Zhang, W. Zhang, and A. Dilawar, “Mapping favorable groundwater potential recharge zones using a GIS-based analytical hierarchical process and probability frequency ratio model: A case study from an agro-urban region of Pakistan,” <i>Geoscience Frontiers</i>, vol. 11, no. 5, pp. 1805–1819, 2020, doi: 10.1016/j.gsf.2019.12.013.</li>
+<li>A. Sarwar <i>et al.</i>, “Groundwater Potential Zones of Khyber Pakhtunkhwa 2024 at 10 m Spatial Resolution,” Zenodo, 2024, doi: 10.5281/zenodo.13931885.</li>
+<li>S. Adnan, “Open source measurement data of the ground water physio-chemical parameters in the Peshawar District, Pakistan,” Zenodo, 2022, doi: 10.5281/zenodo.7225184.</li>
+<li>European Space Agency and Airbus, “Copernicus DEM,” European Space Agency, 2022, doi: 10.5270/ESA-c5d3d65.</li>
+<li>M. Drusch <i>et al.</i>, “Sentinel-2: ESA's Optical High-Resolution Mission for GMES Operational Services,” <i>Remote Sensing of Environment</i>, vol. 120, pp. 25–36, 2012, doi: 10.1016/j.rse.2011.11.026.</li>
+<li>D. Zanaga <i>et al.</i>, “ESA WorldCover 10 m 2021 v200,” Zenodo, 2022, doi: 10.5281/zenodo.7254221.</li>
+<li>C. F. Brown <i>et al.</i>, “Dynamic World, Near real-time global 10 m land use land cover mapping,” <i>Scientific Data</i>, vol. 9, no. 1, Art. no. 251, 2022, doi: 10.1038/s41597-022-01307-4.</li>
+<li>L. Poggio <i>et al.</i>, “SoilGrids 2.0: producing soil information for the globe with quantified spatial uncertainty,” <i>SOIL</i>, vol. 7, no. 1, pp. 217–240, 2021, doi: 10.5194/soil-7-217-2021.</li>
+<li>J. Hartmann and N. Moosdorf, “The new global lithological map database GLiM: A representation of rock properties at the Earth surface,” <i>Geochemistry, Geophysics, Geosystems</i>, vol. 13, no. 12, Art. no. 2012GC004370, 2012, doi: 10.1029/2012GC004370.</li>
+<li>T. Gleeson, N. Moosdorf, J. Hartmann, and L. P. H. van Beek, “A glimpse beneath earth's surface: GLobal HYdrogeology MaPS (GLHYMPS) of permeability and porosity,” <i>Geophysical Research Letters</i>, vol. 41, no. 11, pp. 3891–3898, 2014, doi: 10.1002/2014GL059856.</li>
+<li>C. Funk <i>et al.</i>, “The climate hazards infrared precipitation with stations—a new environmental record for monitoring extremes,” <i>Scientific Data</i>, vol. 2, no. 1, Art. no. 150066, 2015, doi: 10.1038/sdata.2015.66.</li>
+<li>G. J. Huffman, E. F. Stocker, D. T. Bolvin, E. J. Nelkin, and J. Tan, “GPM IMERG Final Precipitation L3 1 day 0.1 degree x 0.1 degree V07,” NASA Goddard Earth Sciences Data and Information Services Center, 2023, doi: 10.5067/GPM/IMERGDF/DAY/07.</li>
+<li>J. Muñoz-Sabater <i>et al.</i>, “ERA5-Land: a state-of-the-art global reanalysis dataset for land applications,” <i>Earth System Science Data</i>, vol. 13, no. 9, pp. 4349–4383, 2021, doi: 10.5194/essd-13-4349-2021.</li>
+<li>D. Yamazaki, D. Ikeshima, J. Sosa, P. D. Bates, G. H. Allen, and T. M. Pavelsky, “MERIT Hydro: A High‐Resolution Global Hydrography Map Based on Latest Topography Dataset,” <i>Water Resources Research</i>, vol. 55, no. 6, pp. 5053–5073, 2019, doi: 10.1029/2019WR024873.</li>
+<li>B. D. Tapley, S. Bettadpur, J. C. Ries, P. F. Thompson, and M. M. Watkins, “GRACE Measurements of Mass Variability in the Earth System,” <i>Science</i>, vol. 305, no. 5683, pp. 503–505, 2004, doi: 10.1126/science.1099192.</li>
+<li>F. W. Landerer <i>et al.</i>, “Extending the Global Mass Change Data Record: GRACE Follow‐On Instrument and Science Data Performance,” <i>Geophysical Research Letters</i>, vol. 47, no. 12, Art. no. e2020GL088306, 2020, doi: 10.1029/2020GL088306.</li>
+<li>M. M. Watkins, D. N. Wiese, D. Yuan, C. Boening, and F. W. Landerer, “Improved methods for observing Earth's time variable mass distribution with GRACE using spherical cap mascons,” <i>Journal of Geophysical Research: Solid Earth</i>, vol. 120, no. 4, pp. 2648–2671, 2015, doi: 10.1002/2014JB011547.</li>
+<li>H. Save, S. Bettadpur, and B. D. Tapley, “High‐resolution CSR GRACE RL05 mascons,” <i>Journal of Geophysical Research: Solid Earth</i>, vol. 121, no. 10, pp. 7547–7569, 2016, doi: 10.1002/2016JB013007.</li>
+<li>M. Rodell <i>et al.</i>, “The Global Land Data Assimilation System,” <i>Bulletin of the American Meteorological Society</i>, vol. 85, no. 3, pp. 381–394, 2004, doi: 10.1175/BAMS-85-3-381.</li>
+<li>R. Hugonnet <i>et al.</i>, “Accelerated global glacier mass loss in the early twenty-first century,” <i>Nature</i>, vol. 592, no. 7856, pp. 726–731, 2021, doi: 10.1038/s41586-021-03436-z.</li>
+<li>J.-F. Pekel, A. Cottam, N. Gorelick, and A. S. Belward, “High-resolution mapping of global surface water and its long-term changes,” <i>Nature</i>, vol. 540, no. 7633, pp. 418–422, 2016, doi: 10.1038/nature20584.</li>
+<li>C. Schwatke, D. Dettmering, W. Bosch, and F. Seitz, “DAHITI – an innovative approach for estimating water level time series over inland waters using multi-mission satellite altimetry,” <i>Hydrology and Earth System Sciences</i>, vol. 19, no. 10, pp. 4345–4364, 2015, doi: 10.5194/hess-19-4345-2015.</li>
+<li>K. J. Beven and M. J. Kirkby, “A physically based, variable contributing area model of basin hydrology,” <i>Hydrological Sciences Bulletin</i>, vol. 24, no. 1, pp. 43–69, 1979, doi: 10.1080/02626667909491834.</li>
+<li>T. L. Saaty, “A scaling method for priorities in hierarchical structures,” <i>Journal of Mathematical Psychology</i>, vol. 15, no. 3, pp. 234–281, 1977, doi: 10.1016/0022-2496(77)90033-5.</li>
+<li>H.-J. Oh, Y.-S. Kim, J.-K. Choi, E. Park, and S. Lee, “GIS mapping of regional probabilistic groundwater potential in the area of Pohang City, Korea,” <i>Journal of Hydrology</i>, vol. 399, no. 3-4, pp. 158–172, 2011, doi: 10.1016/j.jhydrol.2010.12.027.</li>
+<li>L. Breiman, “Random Forests,” <i>Machine Learning</i>, vol. 45, no. 1, pp. 5–32, 2001, doi: 10.1023/A:1010933404324.</li>
+<li>T. Chen and C. Guestrin, “XGBoost: A Scalable Tree Boosting System,” in <i>Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</i>, 2016, pp. 785–794, doi: 10.1145/2939672.2939785.</li>
+<li>D. R. Roberts <i>et al.</i>, “Cross‐validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure,” <i>Ecography</i>, vol. 40, no. 8, pp. 913–929, 2017, doi: 10.1111/ecog.02881.</li>
+<li>J. A. Hanley and B. J. McNeil, “The meaning and use of the area under a receiver operating characteristic (ROC) curve.,” <i>Radiology</i>, vol. 143, no. 1, pp. 29–36, 1982, doi: 10.1148/radiology.143.1.7063747.</li>
+<li>J. Cohen, “A Coefficient of Agreement for Nominal Scales,” <i>Educational and Psychological Measurement</i>, vol. 20, no. 1, pp. 37–46, 1960, doi: 10.1177/001316446002000104.</li>
+<li>B. R. Scanlon <i>et al.</i>, “Global evaluation of new GRACE mascon products for hydrologic applications,” <i>Water Resources Research</i>, vol. 52, no. 12, pp. 9412–9429, 2016, doi: 10.1002/2016WR019494.</li>
+<li>S. N. Bhanja <i>et al.</i>, “Groundwater rejuvenation in parts of India influenced by water-policy change implementation,” <i>Scientific Reports</i>, vol. 7, no. 1, Art. no. 7453, 2017, doi: 10.1038/s41598-017-07058-2.</li>
+<li>H. B. Mann, “Nonparametric Tests Against Trend,” <i>Econometrica</i>, vol. 13, no. 3, Art. no. 245, 1945, doi: 10.2307/1907187.</li>
+<li>P. K. Sen, “Estimates of the Regression Coefficient Based on Kendall's Tau,” <i>Journal of the American Statistical Association</i>, vol. 63, no. 324, pp. 1379–1389, 1968, doi: 10.1080/01621459.1968.10480934.</li>
+<li>K. H. Hamed and A. Ramachandra Rao, “A modified Mann-Kendall trend test for autocorrelated data,” <i>Journal of Hydrology</i>, vol. 204, no. 1-4, pp. 182–196, 1998, doi: 10.1016/S0022-1694(97)00125-X.</li>
+<li>A. N. Pettitt, “A Non-Parametric Approach to the Change-Point Problem,” <i>Applied Statistics</i>, vol. 28, no. 2, Art. no. 126, 1979, doi: 10.2307/2346729.</li>
+<li>W. Seyoum, D. Kwon, and A. Milewski, “Downscaling GRACE TWSA Data into High-Resolution Groundwater Level Anomaly Using Machine Learning-Based Models in a Glacial Aquifer System,” <i>Remote Sensing</i>, vol. 11, no. 7, Art. no. 824, 2019, doi: 10.3390/rs11070824.</li>
+<li>J. K. Ord and A. Getis, “Local Spatial Autocorrelation Statistics: Distributional Issues and an Application,” <i>Geographical Analysis</i>, vol. 27, no. 4, pp. 286–306, 1995, doi: 10.1111/j.1538-4632.1995.tb00912.x.</li>
+<li>P. Dillon <i>et al.</i>, “Sixty years of global progress in managed aquifer recharge,” <i>Hydrogeology Journal</i>, vol. 27, no. 1, pp. 1–30, 2019, doi: 10.1007/s10040-018-1841-z.</li>
+</ol></div>
+</div>
+
+<div class="fig">
+<img src="../Figures/Fig1_Methodology_Flowchart.png" alt="Methodology flowchart">
+<div class="cap">Fig. 1. Methodological framework for groundwater potential zonation and depletion trajectories across Khyber Pakhtunkhwa and
+the Peshawar Basin: conditioning factors (A), knowledge- and data-driven potential models, their ensemble and the benchmark against the published 10 m KP map (B), GRACE- and well-based
+depletion trajectories (C), and integration into managed-aquifer-recharge and abstraction-control zones (D), with validation and
+uncertainty.</div>
+</div>
+
+</body>
+</html>

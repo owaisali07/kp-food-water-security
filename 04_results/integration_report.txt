@@ -1,0 +1,29 @@
+PART D — bivariate potential x depletion over KP (0.05 deg integration grid)
+GWPI terciles: [2.92 3.17] ; depletion(-trend) terciles: [1.45 2.57]
+bivariate class areas (km2 and % of KP):
+  1 LowPot-LowDep   :    16005 km2 (15.8%)
+  2 LowPot-MedDep   :    12851 km2 (12.7%)
+  3 LowPot-HighDep  :     4654 km2 ( 4.6%)
+  4 MedPot-LowDep   :    10380 km2 (10.3%)
+  5 MedPot-MedDep   :    12990 km2 (12.8%)
+  6 MedPot-HighDep  :    10531 km2 (10.4%)
+  7 HighPot-LowDep  :     7409 km2 ( 7.3%)
+  8 HighPot-MedDep  :     7838 km2 ( 7.7%)
+  9 HighPot-HighDep :    18570 km2 (18.3%)
+
+Getis-Ord Gi* hotspots of depletion (0.25 deg window):
+  significant DEPLETION hotspots: 23017 km2 (99%: 20625); recovery/cold spots: 42617 km2
+
+Management zones (area km2):
+  MAR priority (HighPot-HighDep): 18570 km2
+  Abstraction control (LowerPot-HighDep): 15185 km2
+  Resource opportunity (HighPot-LowDep): 7409 km2
+
+district summary: 35 KP districts -> district_summary.csv
+most-depleting districts (mean indicative GWSA, mm/yr):
+  Nowshera         -12.32  GWPI 3.40  [9 HighPot-HighDep]
+  Haripur          -11.68  GWPI 3.42  [9 HighPot-HighDep]
+  Shangla          -9.28  GWPI 3.20  [9 HighPot-HighDep]
+  Swabi            -9.26  GWPI 3.51  [9 HighPot-HighDep]
+  Tor Ghar         -8.42  GWPI 3.34  [9 HighPot-HighDep]
+  Abbottabad       -8.35  GWPI 3.27  [9 HighPot-HighDep]

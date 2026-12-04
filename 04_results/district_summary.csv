@@ -1,0 +1,36 @@
+district,mean_GWPI,mean_depletion_mm_yr,pct_depletion_hotspot,dominant_biv_class,area_km2
+Nowshera,3.397,-12.32,90.0,9 HighPot-HighDep,1799.0
+Haripur,3.422,-11.68,100.0,9 HighPot-HighDep,1926.0
+Shangla,3.201,-9.28,82.7,9 HighPot-HighDep,1322.0
+Swabi,3.514,-9.26,98.2,9 HighPot-HighDep,1461.0
+Tor Ghar,3.342,-8.42,100.0,9 HighPot-HighDep,485.0
+Abbottabad,3.272,-8.35,100.0,9 HighPot-HighDep,1693.0
+Batagram,3.22,-6.73,80.7,9 HighPot-HighDep,1450.0
+Malakand,3.27,-6.34,89.2,9 HighPot-HighDep,944.0
+Mansehra,3.13,-6.03,63.1,9 HighPot-HighDep,4001.0
+Lower Dir,3.191,-5.99,61.2,6 MedPot-HighDep,1704.0
+Buner,3.387,-5.77,92.9,9 HighPot-HighDep,1788.0
+Hangu,2.928,-5.32,57.4,3 LowPot-HighDep,1396.0
+Mardan,3.453,-4.52,39.1,9 HighPot-HighDep,1638.0
+Kohat,2.924,-3.45,22.8,2 LowPot-MedDep,3514.0
+Swat,3.042,-3.41,32.2,6 MedPot-HighDep,5338.0
+Lakki Marwat,3.179,-3.25,24.4,7 HighPot-LowDep,3315.0
+Upper Dir,3.228,-3.09,19.9,7 HighPot-LowDep,3692.0
+Kurram,3.053,-3.02,0.7,6 MedPot-HighDep,3479.0
+Bajaur,3.143,-2.63,9.6,8 HighPot-MedDep,1324.0
+Karak,2.98,-2.52,13.9,2 LowPot-MedDep,2620.0
+D. I. Khan,3.089,-2.37,10.1,4 MedPot-LowDep,9108.0
+Peshawar,2.985,-2.36,19.0,1 LowPot-LowDep,1491.0
+North Waziristan,2.962,-2.35,3.6,2 LowPot-MedDep,4991.0
+Kolai Palas Kohistan,3.177,-2.24,2.0,5 MedPot-MedDep,1294.0
+Khyber,3.01,-2.06,0.0,1 LowPot-LowDep,2673.0
+Kohistan Lower,3.029,-2.04,3.0,5 MedPot-MedDep,836.0
+Charsadda,3.036,-2.03,2.5,7 HighPot-LowDep,1024.0
+Orakzai,3.044,-2.0,0.0,5 MedPot-MedDep,1340.0
+Mohmand,2.878,-1.94,0.0,2 LowPot-MedDep,2248.0
+Chitral Lower,2.824,-1.66,0.0,2 LowPot-MedDep,5999.0
+Kohistan Upper,2.895,-1.64,0.0,2 LowPot-MedDep,5529.0
+Bannu,2.905,-1.27,0.0,1 LowPot-LowDep,2053.0
+South Waziristan,3.006,-1.26,0.0,5 MedPot-MedDep,6231.0
+Tank,2.946,-1.04,0.9,1 LowPot-LowDep,2775.0
+Chitral Upper,2.732,-0.98,0.0,1 LowPot-LowDep,8745.0

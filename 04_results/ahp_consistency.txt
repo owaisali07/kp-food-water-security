@@ -1,0 +1,1 @@
+n=12, lambda_max=12.1940, CI=0.0176, RI=1.48, CR=0.0119, consistent (CR<0.10)
