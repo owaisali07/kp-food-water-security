@@ -171,9 +171,22 @@ def build_manuscript():
         ln = lines[i]; s = ln.strip()
         if ln.startswith("# ") and not title_done:
             p = para(doc, ln[2:].strip(), size=15, align=WD_ALIGN_PARAGRAPH.CENTER, bold=True, space_after=12)
+            # author block on the first page (journal technical-check requirement)
+            C = WD_ALIGN_PARAGRAPH.CENTER
+            para(doc, "Owais Ali¹, Laiba Tanvir², Muhammad Shahid Iqbal¹,*", size=12, align=C, space_after=6)
+            para(doc, "¹ Department of Space Science, Institute of Space Technology, Islamabad, Pakistan",
+                 size=10.5, align=C, italic=True, space_after=2)
+            para(doc, "² Department of Meteorology, COMSATS University Islamabad, Pakistan",
+                 size=10.5, align=C, italic=True, space_after=6)
+            para(doc, "* Corresponding author: Muhammad Shahid Iqbal (shahid.iqbal@grel.ist.edu.pk)",
+                 size=10.5, align=C, space_after=3)
+            para(doc, "Author information — Owais Ali (ORCID 0000-0002-8414-8453); Laiba Tanvir "
+                      "(laybasoduzai1998@gmail.com); Muhammad Shahid Iqbal, corresponding "
+                      "(shahid.iqbal@grel.ist.edu.pk).",
+                 size=9.5, align=C, italic=True, space_after=12)
             title_done = True; i += 1; continue
         if s.startswith(("**Authors:**","**Affiliation:**","**\\*Corresponding","**ORCID")):
-            i += 1; continue  # author block lives on the Title Page
+            i += 1; continue  # rendered above as the first-page author block
         if s == "---" or s.startswith(">"):
             i += 1; continue
         if s.startswith("## Abstract"):

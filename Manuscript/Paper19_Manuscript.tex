@@ -71,7 +71,7 @@ Because the land models do not represent glaciers, glacier mass loss remains in 
 
 \subsection{Downscaling}
 
-To indicate \textit{where} within KP depletion concentrates, a random forest (400 trees, fixed seed) \cite{ref9,ref46,ref57} was trained on the CSR mascon per-cell trend across the Indus-lowland domain against 0.05\textdegree{} stress predictors (CHIRPS \cite{ref31} rainfall, MODIS cropland fraction, GPW population, SRTM elevation), then applied at 0.05\textdegree{} over KP and \textbf{rescaled so the KP-area mean equals the glacier-corrected $-$3.3 mm yr\textsuperscript{-1}} (GRACE constrains only the coarse mean). The field is explicitly indicative: GRACE cannot resolve sub-KP structure and no observation wells exist for validation, so per-pixel magnitudes are illustrative and the robust product is the relative depletion-pressure ranking.
+To indicate \textit{where} within KP depletion concentrates, a random forest (400 trees, fixed seed) \cite{ref9,ref46,ref57} was trained on the CSR mascon per-cell trend across the Indus-lowland domain against 0.05\textdegree{} stress predictors (CHIRPS \cite{ref31} rainfall, MODIS cropland fraction, GPW population, SRTM elevation), then applied at 0.05\textdegree{} over KP and \textbf{rescaled so the KP-area mean equals the glacier-corrected $-$3.3 mm yr\textsuperscript{-1}} (GRACE constrains only the coarse mean). The field is explicitly indicative: GRACE cannot resolve sub-KP structure and no observation wells exist for validation, so per-pixel magnitudes are illustrative and the robust product is the relative depletion-pressure ranking (Fig. 5).
 
 
 \subsection{Integration}
@@ -94,7 +94,7 @@ Map robustness was tested by Monte-Carlo perturbation of each AHP judgement by $
 
 \subsection{Groundwater potential (RQ1)}
 
-The GWPI ranges 1.58--4.70 across KP (Fig. 1). The Peshawar valley is strongly high-potential (72 \% of its area in the high/very-high classes, versus the 40 \% KP average), confirming hypothesis \textbf{H1 for the humid northern alluvium}; the semi-arid Bannu basin is lower (28 \%), reflecting the rainfall-weighting penalty, and D.I. Khan was not evaluable in the admin layer used --- so H1 is \textbf{partially supported}. The map is robust: Monte-Carlo perturbation gives a median GWPI coefficient of variation of 1.6 \% and a GWPZ-class stability of 84.7 \% (Supplementary Table S9). LOFO identifies lithology (r = 0.82 with the full map when dropped), rainfall (0.88), LULC and geomorphology as the most influential factors, and NDVI/elevation the least --- consistent with the AHP weights.
+The GWPI ranges 1.58--4.70 across KP (Fig. 1). The Peshawar valley is strongly high-potential (72 \% of its area in the high/very-high classes, versus the 40 \% KP average), confirming hypothesis \textbf{H1 for the humid northern alluvium}; the semi-arid Bannu basin is lower (28 \%), reflecting the rainfall-weighting penalty, and D.I. Khan was not evaluable in the admin layer used --- so H1 is \textbf{partially supported}. The map is robust: Monte-Carlo perturbation gives a median GWPI coefficient of variation of 1.6 \% and a GWPZ-class stability of 84.7 \% (Supplementary Table S9). LOFO identifies lithology (r = 0.82 with the full map when dropped), rainfall (0.88), LULC and geomorphology as the most influential factors, and NDVI/elevation the least --- consistent with the AHP weights (Fig. 7).
 
 
 Against the published 10-m benchmark map the agreement is poor (Cohen's $\kappa$ = 0.093), and on the 105 Peshawar tubewells both maps discriminate productivity only weakly (GWPI AUC = 0.522, 95 \% CI 0.39--0.65; benchmark AUC = 0.527, 0.42--0.63). Both near-chance scores arise because the wells all lie within the uniformly high-potential Peshawar alluvium, where discharge reflects well construction and depth more than regional potential; H5 (ensemble $>$ benchmark) is not testable here (AHP-only) and the two maps are statistically indistinguishable on these wells.
@@ -308,27 +308,34 @@ For Khyber Pakhtunkhwa we show, with fully open and reproducible data, that (1) 
 
 \section{Declarations}
 
-\begin{itemize}
-\item \textbf{Funding:} The authors received no funding for this work.
-\item \textbf{Competing interests:} The authors declare no competing interests.
-\item \textbf{Data availability:} All input datasets are open-access (sources, DOIs, access dates and SHA-256
-\end{itemize}
-checksums in the reproducibility appendix, \texttt{00\_admin/DATA\_PROVENANCE.md}). Derived results are in \texttt{04\_results/}.
+\subsection{Funding}
 
-\begin{itemize}
-\item \textbf{Code availability:} Analysis code (\texttt{03\_code/}) will be released under an open licence on
-\end{itemize}
-acceptance; random seeds are fixed for reproducibility.
+The authors received no funding for this work.
 
-\begin{itemize}
-\item \textbf{Author contributions (CRediT):} Owais Ali --- conceptualization,
-\end{itemize}
-methodology, software, formal analysis, data curation, visualization, writing (original draft). Muhammad Shahid Iqbal --- conceptualization, supervision, validation, writing (review \& editing).
 
-\begin{itemize}
-\item \textbf{Acknowledgements:} GRACE/GRACE-FO (NASA/GFZ/JPL/CSR), Hugonnet et al. (2021), ESA, USGS,
-\end{itemize}
-Copernicus, JRC, WorldPop, and the open-data providers listed in §3.1.
+\subsection{Competing interests}
+
+The authors declare that they have no competing interests.
+
+
+\subsection{Data availability}
+
+All input datasets are open-access; their sources, DOIs, access dates and SHA-256 checksums are listed in the Supplementary Material. Derived results are available in the project repository at https://github.com/owaisali07/kp-food-water-security.
+
+
+\subsection{Code availability}
+
+The analysis code is available at https://github.com/owaisali07/kp-food-water-security under an open licence; random seeds are fixed throughout for reproducibility.
+
+
+\subsection{Author contributions}
+
+O.A. conceptualized and designed the study, developed the methodology and analysis code, performed the formal analysis, curated the data, prepared the figures, and wrote the original draft. L.T. contributed to the investigation and data curation and to writing (review and editing). M.S.I. conceptualized and supervised the study, validated the results, and contributed to writing (review and editing). All authors reviewed the manuscript.
+
+
+\subsection{Acknowledgements}
+
+We acknowledge the data providers GRACE/GRACE-FO (NASA/GFZ/JPL/CSR), Hugonnet et al. (2021), ESA, USGS, Copernicus, JRC and WorldPop, and the open-data sources listed in Section 3.1.
 
 \begin{thebibliography}{99}
 \bibitem{ref1} J. S. Famiglietti, ``The global groundwater crisis,'' Nature Climate Change, vol. 4, no. 11, pp. 945-948, 2014, doi: 10.1038/nclimate2425.

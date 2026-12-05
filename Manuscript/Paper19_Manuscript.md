@@ -159,7 +159,7 @@ predictors (CHIRPS [31] rainfall, MODIS cropland fraction, GPW population, SRTM 
 0.05° over KP and **rescaled so the KP-area mean equals the glacier-corrected −3.3 mm yr⁻¹** (GRACE
 constrains only the coarse mean). The field is explicitly indicative: GRACE cannot resolve sub-KP
 structure and no observation wells exist for validation, so per-pixel magnitudes are illustrative and
-the robust product is the relative depletion-pressure ranking.
+the robust product is the relative depletion-pressure ranking (Fig. 5).
 
 ### 3.6 Integration
 
@@ -199,7 +199,7 @@ rainfall-weighting penalty, and D.I. Khan was not evaluable in the admin layer u
 **partially supported**. The map is robust: Monte-Carlo perturbation gives a median GWPI coefficient
 of variation of 1.6 % and a GWPZ-class stability of 84.7 % (Supplementary Table S9). LOFO identifies lithology
 (r = 0.82 with the full map when dropped), rainfall (0.88), LULC and geomorphology as the most
-influential factors, and NDVI/elevation the least — consistent with the AHP weights.
+influential factors, and NDVI/elevation the least — consistent with the AHP weights (Fig. 7).
 
 Against the published 10-m benchmark map the agreement is poor (Cohen's κ = 0.093), and on the 105
 Peshawar tubewells both maps discriminate productivity only weakly (GWPI AUC = 0.522, 95 % CI
@@ -304,18 +304,37 @@ analyses that open data currently preclude.
 
 ## Declarations
 
-- **Funding:** The authors received no funding for this work.
-- **Competing interests:** The authors declare no competing interests.
-- **Data availability:** All input datasets are open-access (sources, DOIs, access dates and SHA-256
-  checksums in the reproducibility appendix, `00_admin/DATA_PROVENANCE.md`). Derived results are in
-  `04_results/`.
-- **Code availability:** Analysis code (`03_code/`) will be released under an open licence on
-  acceptance; random seeds are fixed for reproducibility.
-- **Author contributions (CRediT):** Owais Ali — conceptualization,
-  methodology, software, formal analysis, data curation, visualization, writing (original draft).
-  Muhammad Shahid Iqbal — conceptualization, supervision, validation, writing (review & editing).
-- **Acknowledgements:** GRACE/GRACE-FO (NASA/GFZ/JPL/CSR), Hugonnet et al. (2021), ESA, USGS,
-  Copernicus, JRC, WorldPop, and the open-data providers listed in §3.1.
+### Funding
+
+The authors received no funding for this work.
+
+### Competing interests
+
+The authors declare that they have no competing interests.
+
+### Data availability
+
+All input datasets are open-access; their sources, DOIs, access dates and SHA-256 checksums are
+listed in the Supplementary Material. Derived results are available in the project repository at
+https://github.com/owaisali07/kp-food-water-security.
+
+### Code availability
+
+The analysis code is available at https://github.com/owaisali07/kp-food-water-security under an open
+licence; random seeds are fixed throughout for reproducibility.
+
+### Author contributions
+
+O.A. conceptualized and designed the study, developed the methodology and analysis code, performed
+the formal analysis, curated the data, prepared the figures, and wrote the original draft. L.T.
+contributed to the investigation and data curation and to writing (review and editing). M.S.I.
+conceptualized and supervised the study, validated the results, and contributed to writing (review
+and editing). All authors reviewed the manuscript.
+
+### Acknowledgements
+
+We acknowledge the data providers GRACE/GRACE-FO (NASA/GFZ/JPL/CSR), Hugonnet et al. (2021), ESA,
+USGS, Copernicus, JRC and WorldPop, and the open-data sources listed in Section 3.1.
 
 ---
 
